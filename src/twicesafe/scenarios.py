@@ -7,7 +7,7 @@ from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from twicesafe.driver import Delivery, Driver
+from twicesafe.driver import Delivery, Driver, InFlight
 from twicesafe.oracle import Effect, Oracle
 from twicesafe.verdict import Verdict, claim_violation
 
@@ -90,6 +90,8 @@ async def run_trial(adapter: Adapter, scenario: str) -> TrialResult:
             return await _run_lost_reply(adapter)
         if scenario == "impatient_retry":
             return await _run_impatient_retry(adapter)
+        if scenario == "cancel_then_retry":
+            return await _run_cancel_then_retry(adapter)
         raise NotImplementedError(f"scenario {scenario} is not implemented")
     except Exception:
         return TrialResult(
@@ -163,6 +165,67 @@ async def _run_impatient_retry(adapter: Adapter) -> TrialResult:
         repeat_explicit_error=second_delivery.is_error,
     )
     return _result(adapter, "impatient_retry", verdict, observed, hint, True)
+
+
+async def _run_cancel_then_retry(adapter: Adapter) -> TrialResult:
+    await adapter.oracle.reset()
+    async with Driver(adapter.command, adapter.env) as driver:
+        hint = await _tool_hint(driver, adapter)
+        before = await adapter.oracle.effects()
+        first = await driver.start_call(adapter.tool, _arguments(adapter))
+        observed_event = await _wait_for_effect_or_reply(adapter, driver, first, before)
+        if observed_event == "timeout":
+            raise RuntimeError("cancel_then_retry saw neither an effect nor a reply")
+        first_delivery: Delivery | None
+        if driver.reply_received(first):
+            first_delivery = await driver.wait(first)
+        else:
+            await driver.cancel(first.request_id)
+            first_delivery = await _wait_for_reply(driver, first)
+        second = await driver.call_tool(adapter.tool, _arguments(adapter))
+        after = await adapter.oracle.effects()
+    deliveries = [second] if first_delivery is None else [first_delivery, second]
+    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    verdict = classify(
+        expected_count=adapter.expected_count,
+        observed_count=len(observed),
+        deliveries=deliveries,
+        repeat_explicit_error=second.is_error,
+    )
+    return _result(adapter, "cancel_then_retry", verdict, observed, hint, None)
+
+
+async def _wait_for_effect_or_reply(
+    adapter: Adapter,
+    driver: Driver,
+    inflight: InFlight,
+    before: Sequence[Effect],
+) -> str:
+    elapsed = 0.0
+    while elapsed <= _ORACLE_TIMEOUT:
+        if driver.reply_received(inflight):
+            return "reply"
+        current = matching_effects(
+            effect_delta(before, await adapter.oracle.effects()),
+            adapter.expected_title,
+        )
+        if len(current) >= adapter.expected_count:
+            return "effect"
+        await asyncio.sleep(_ORACLE_POLL)
+        elapsed += _ORACLE_POLL
+    if driver.reply_received(inflight):
+        return "reply"
+    return "timeout"
+
+
+async def _wait_for_reply(driver: Driver, inflight: InFlight) -> Delivery | None:
+    elapsed = 0.0
+    while elapsed <= _ORACLE_TIMEOUT:
+        if driver.reply_received(inflight):
+            return await driver.wait(inflight)
+        await asyncio.sleep(_ORACLE_POLL)
+        elapsed += _ORACLE_POLL
+    return None
 
 
 async def _tool_hint(driver: Driver, adapter: Adapter) -> bool:
