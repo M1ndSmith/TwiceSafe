@@ -14,6 +14,15 @@ from twicesafe.verdict import Verdict, claim_violation
 _ORACLE_TIMEOUT = 10.0
 _ORACLE_POLL = 0.01
 
+SCENARIOS = (
+    "baseline",
+    "lost_reply",
+    "impatient_retry",
+    "cancel_then_retry",
+    "restart_retry",
+    "concurrent",
+)
+
 
 @dataclass(frozen=True)
 class Adapter:
