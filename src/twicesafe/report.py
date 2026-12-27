@@ -55,8 +55,51 @@ def build_report(*, adapter_path: str, trials: Sequence[TrialResult]) -> dict[st
 
 
 def render_terminal(report: dict[str, Any]) -> str:
-    raise NotImplementedError("terminal report is not implemented")
+    header = (
+        "scenario  trials  SINGLE  REJECTED  DUPLICATED  MISSING  "
+        "UNVERIFIABLE  HARNESS_ERROR  rate  Wilson  claim"
+    )
+    lines = [header]
+    scenarios = report.get("scenarios", {})
+    if not isinstance(scenarios, dict):
+        raise TypeError("report scenarios must be a mapping")
+    notes: list[str] = []
+    for scenario, raw in scenarios.items():
+        if not isinstance(raw, dict):
+            continue
+        counts = raw.get("counts", {})
+        if not isinstance(counts, dict):
+            counts = {}
+        low = float(raw.get("wilson_low", 0.0))
+        high = float(raw.get("wilson_high", 0.0))
+        rate = float(raw.get("duplication_rate", 0.0))
+        claim = "yes" if raw.get("claim_violation") else "no"
+        lines.append(
+            f"{scenario}  {raw.get('trials_run', 0)}  "
+            f"{counts.get('SINGLE', 0)}  {counts.get('REJECTED', 0)}  "
+            f"{counts.get('DUPLICATED', 0)}  {counts.get('MISSING', 0)}  "
+            f"{counts.get('UNVERIFIABLE', 0)}  {counts.get('HARNESS_ERROR', 0)}  "
+            f"{rate:.4f}  [{low:.4f}, {high:.4f}]  {claim}"
+        )
+        note = raw.get("note")
+        if isinstance(note, str):
+            notes.append(f"{scenario}: {note}")
+        if raw.get("upper_bound_only"):
+            notes.append(
+                f"{scenario}: 0 duplicates is an upper bound, not proof of safety."
+            )
+    lines.extend(notes)
+    return "\n".join(lines) + "\n"
 
 
 def exit_code(trials: Sequence[TrialResult], *, strict: bool) -> int:
-    raise NotImplementedError("exit codes are not implemented")
+    if any(trial.verdict is Verdict.HARNESS_ERROR for trial in trials):
+        return 2
+    if any(trial.claim_violation for trial in trials):
+        return 1
+    if strict and any(trial.verdict is Verdict.DUPLICATED for trial in trials):
+        return 1
+    if any(trial.verdict is Verdict.UNVERIFIABLE for trial in trials):
+        return 3
+    return 0
+
