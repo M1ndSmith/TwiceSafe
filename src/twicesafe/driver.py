@@ -62,6 +62,7 @@ class Driver:
         self._dispatch_task: asyncio.Task[None] | None = None
         self.era: Era | None = None
         self.protocol_version: str | None = None
+        self.events: list[dict[str, object]] = []
 
     async def __aenter__(self) -> Driver:
         await self.connect()
@@ -87,6 +88,7 @@ class Driver:
         self.protocol_version = None
 
     async def kill(self) -> None:
+        self.events.append({"event": "kill"})
         self._fail_pending(ConnectionError("server killed"))
         await self._stop_dispatch()
         await self._transport.kill()
@@ -95,6 +97,7 @@ class Driver:
 
     async def restart(self) -> None:
         await self.kill()
+        self.events.append({"event": "restart"})
         await self.connect()
 
     async def list_tools(self) -> list[ToolInfo]:
@@ -142,9 +145,11 @@ class Driver:
     async def discard(self, inflight: InFlight) -> Delivery:
         delivery = await self.wait(inflight)
         delivery.discarded = True
+        self.events.append({"event": "discard", "request_id": inflight.request_id})
         return delivery
 
     async def cancel(self, request_id: int, reason: str = "twicesafe cancel_then_retry") -> None:
+        self.events.append({"event": "cancel", "request_id": request_id})
         await self.notify(
             "notifications/cancelled",
             {"requestId": request_id, "reason": reason},
@@ -190,6 +195,15 @@ class Driver:
                 "params": payload_params,
             }
         )
+        if method == "tools/call":
+            self.events.append(
+                {
+                    "event": "tools/call",
+                    "request_id": request_id,
+                    "tool": payload_params.get("name"),
+                    "arguments": payload_params.get("arguments"),
+                }
+            )
         return InFlight(request_id=request_id, future=future)
 
     async def notify(self, method: str, params: Mapping[str, Any] | None = None) -> None:

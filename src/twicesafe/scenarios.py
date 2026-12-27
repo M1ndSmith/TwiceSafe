@@ -115,6 +115,7 @@ async def _run_baseline(adapter: Adapter) -> TrialResult:
         before = await adapter.oracle.effects()
         delivery = await driver.call_tool(adapter.tool, _arguments(adapter))
         after = await adapter.oracle.effects()
+        events = list(driver.events)
     observed = matching_effects(effect_delta(before, after), adapter.expected_title)
     verdict = classify(
         expected_count=adapter.expected_count,
@@ -124,7 +125,7 @@ async def _run_baseline(adapter: Adapter) -> TrialResult:
     )
     if verdict is Verdict.SINGLE and delivery.is_error:
         verdict = Verdict.MISSING
-    return _result(adapter, "baseline", verdict, observed, hint, None)
+    return _result(adapter, "baseline", verdict, observed, hint, None, events)
 
 
 async def _run_lost_reply(adapter: Adapter) -> TrialResult:
@@ -136,6 +137,7 @@ async def _run_lost_reply(adapter: Adapter) -> TrialResult:
         discarded = await driver.discard(first)
         second = await driver.call_tool(adapter.tool, _arguments(adapter))
         after = await adapter.oracle.effects()
+        events = list(driver.events)
     observed = matching_effects(effect_delta(before, after), adapter.expected_title)
     verdict = classify(
         expected_count=adapter.expected_count,
@@ -143,7 +145,7 @@ async def _run_lost_reply(adapter: Adapter) -> TrialResult:
         deliveries=[discarded, second],
         repeat_explicit_error=second.is_error,
     )
-    return _result(adapter, "lost_reply", verdict, observed, hint, None)
+    return _result(adapter, "lost_reply", verdict, observed, hint, None, events)
 
 
 async def _run_impatient_retry(adapter: Adapter) -> TrialResult:
@@ -160,6 +162,7 @@ async def _run_impatient_retry(adapter: Adapter) -> TrialResult:
         first_delivery = await driver.wait(first)
         second_delivery = await driver.wait(second)
         after = await adapter.oracle.effects()
+        events = list(driver.events)
     if not overlap:
         return _result(adapter, "impatient_retry", Verdict.UNVERIFIABLE, [], hint, False)
     observed = matching_effects(effect_delta(before, after), adapter.expected_title)
@@ -169,7 +172,7 @@ async def _run_impatient_retry(adapter: Adapter) -> TrialResult:
         deliveries=[first_delivery, second_delivery],
         repeat_explicit_error=second_delivery.is_error,
     )
-    return _result(adapter, "impatient_retry", verdict, observed, hint, True)
+    return _result(adapter, "impatient_retry", verdict, observed, hint, True, events)
 
 
 async def _run_cancel_then_retry(adapter: Adapter) -> TrialResult:
@@ -189,6 +192,7 @@ async def _run_cancel_then_retry(adapter: Adapter) -> TrialResult:
             first_delivery = await _wait_for_reply(driver, first)
         second = await driver.call_tool(adapter.tool, _arguments(adapter))
         after = await adapter.oracle.effects()
+        events = list(driver.events)
     deliveries = [second] if first_delivery is None else [first_delivery, second]
     observed = matching_effects(effect_delta(before, after), adapter.expected_title)
     verdict = classify(
@@ -197,7 +201,7 @@ async def _run_cancel_then_retry(adapter: Adapter) -> TrialResult:
         deliveries=deliveries,
         repeat_explicit_error=second.is_error,
     )
-    return _result(adapter, "cancel_then_retry", verdict, observed, hint, None)
+    return _result(adapter, "cancel_then_retry", verdict, observed, hint, None, events)
 
 
 async def _run_concurrent(adapter: Adapter) -> TrialResult:
@@ -214,6 +218,7 @@ async def _run_concurrent(adapter: Adapter) -> TrialResult:
         first_delivery = await driver.wait(first)
         second_delivery = await driver.wait(second)
         after = await adapter.oracle.effects()
+        events = list(driver.events)
     if not overlap:
         return _result(adapter, "concurrent", Verdict.UNVERIFIABLE, [], hint, False)
     observed = matching_effects(effect_delta(before, after), adapter.expected_title)
@@ -223,7 +228,7 @@ async def _run_concurrent(adapter: Adapter) -> TrialResult:
         deliveries=[first_delivery, second_delivery],
         repeat_explicit_error=second_delivery.is_error,
     )
-    return _result(adapter, "concurrent", verdict, observed, hint, True)
+    return _result(adapter, "concurrent", verdict, observed, hint, True, events)
 
 
 async def _run_restart_retry(adapter: Adapter) -> TrialResult:
@@ -240,6 +245,7 @@ async def _run_restart_retry(adapter: Adapter) -> TrialResult:
         await driver.restart()
         second = await driver.call_tool(adapter.tool, _arguments(adapter))
         after = await adapter.oracle.effects()
+        events = list(driver.events)
     finally:
         await driver.close()
     observed = matching_effects(effect_delta(before, after), adapter.expected_title)
@@ -249,7 +255,7 @@ async def _run_restart_retry(adapter: Adapter) -> TrialResult:
         deliveries=[second],
         repeat_explicit_error=second.is_error,
     )
-    return _result(adapter, "restart_retry", verdict, observed, hint, None)
+    return _result(adapter, "restart_retry", verdict, observed, hint, None, events)
 
 
 async def _wait_for_effect_or_reply(
@@ -309,7 +315,24 @@ def _result(
     effects: list[Effect],
     hint: bool,
     overlap: bool | None,
+    events: list[dict[str, object]] | None = None,
 ) -> TrialResult:
+    trace: dict[str, object] | None = None
+    if verdict is Verdict.DUPLICATED:
+        request_ids = [
+            event["request_id"]
+            for event in events or []
+            if event.get("event") == "tools/call" and "request_id" in event
+        ]
+        trace = {
+            "adapter": adapter.name,
+            "scenario": scenario,
+            "tool": adapter.tool,
+            "arguments": dict(adapter.arguments),
+            "request_ids": request_ids,
+            "events": list(events or []),
+            "effects": [{"key": effect.key, "data": effect.data} for effect in effects],
+        }
     return TrialResult(
         scenario=scenario,
         verdict=verdict,
@@ -320,6 +343,7 @@ def _result(
         ),
         effects=effects,
         overlap_achieved=overlap,
+        trace=trace,
     )
 
 
