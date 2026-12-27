@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+import asyncio
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
+from twicesafe.driver import Delivery, Driver
 from twicesafe.oracle import Effect, Oracle
-from twicesafe.verdict import Verdict
+from twicesafe.verdict import Verdict, claim_violation
+
+_ORACLE_TIMEOUT = 10.0
+_ORACLE_POLL = 0.01
 
 
 @dataclass(frozen=True)
@@ -33,5 +39,133 @@ class TrialResult:
     overlap_achieved: bool | None
 
 
+def effect_delta(before: Sequence[Effect], after: Sequence[Effect]) -> list[Effect]:
+    remaining = Counter(effect.key for effect in before)
+    delta: list[Effect] = []
+    for effect in after:
+        if remaining[effect.key] > 0:
+            remaining[effect.key] -= 1
+            continue
+        delta.append(effect)
+    return delta
+
+
+def matching_effects(effects: Sequence[Effect], title: str) -> list[Effect]:
+    return [effect for effect in effects if effect.data.get("title") == title]
+
+
+def classify(
+    *,
+    expected_count: int,
+    observed_count: int,
+    deliveries: Sequence[Delivery],
+    repeat_explicit_error: bool,
+) -> Verdict:
+    if observed_count > expected_count:
+        return Verdict.DUPLICATED
+    if observed_count < expected_count:
+        return Verdict.MISSING
+    if repeat_explicit_error:
+        return Verdict.REJECTED
+    if not deliveries:
+        return Verdict.HARNESS_ERROR
+    return Verdict.SINGLE
+
+
 async def run_trial(adapter: Adapter, scenario: str) -> TrialResult:
-    raise NotImplementedError(f"scenario {scenario} is not implemented for {adapter.name}")
+    try:
+        if scenario != "baseline":
+            probe = await _run_baseline(adapter)
+            if probe.verdict is not Verdict.SINGLE:
+                return TrialResult(
+                    scenario=scenario,
+                    verdict=Verdict.UNVERIFIABLE,
+                    claim_violation=False,
+                    effects=probe.effects,
+                    overlap_achieved=None,
+                )
+        if scenario == "baseline":
+            return await _run_baseline(adapter)
+        raise NotImplementedError(f"scenario {scenario} is not implemented")
+    except Exception:
+        return TrialResult(
+            scenario=scenario,
+            verdict=Verdict.HARNESS_ERROR,
+            claim_violation=False,
+            effects=[],
+            overlap_achieved=None,
+        )
+
+
+async def _run_baseline(adapter: Adapter) -> TrialResult:
+    await adapter.oracle.reset()
+    async with Driver(adapter.command, adapter.env) as driver:
+        hint = await _tool_hint(driver, adapter)
+        before = await adapter.oracle.effects()
+        delivery = await driver.call_tool(adapter.tool, _arguments(adapter))
+        after = await adapter.oracle.effects()
+    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    verdict = classify(
+        expected_count=adapter.expected_count,
+        observed_count=len(observed),
+        deliveries=[delivery],
+        repeat_explicit_error=False,
+    )
+    if verdict is Verdict.SINGLE and delivery.is_error:
+        verdict = Verdict.MISSING
+    return _result(adapter, "baseline", verdict, observed, hint, None)
+
+
+async def _tool_hint(driver: Driver, adapter: Adapter) -> bool:
+    tools = await driver.list_tools()
+    for tool in tools:
+        if tool.name == adapter.tool:
+            if tool.idempotent_hint is None:
+                return adapter.idempotent_hint
+            return tool.idempotent_hint
+    raise RuntimeError(f"tool {adapter.tool} was not listed")
+
+
+def _arguments(adapter: Adapter, key: str | None = None) -> dict[str, object]:
+    arguments = dict(adapter.arguments)
+    if key is not None and adapter.idempotency_key_arg is not None:
+        arguments[adapter.idempotency_key_arg] = key
+    return arguments
+
+
+def _result(
+    adapter: Adapter,
+    scenario: str,
+    verdict: Verdict,
+    effects: list[Effect],
+    hint: bool,
+    overlap: bool | None,
+) -> TrialResult:
+    return TrialResult(
+        scenario=scenario,
+        verdict=verdict,
+        claim_violation=claim_violation(
+            idempotent_hint=hint,
+            key_honoured=adapter.key_honoured,
+            verdict=verdict,
+        ),
+        effects=effects,
+        overlap_achieved=overlap,
+    )
+
+
+async def wait_for_effects(adapter: Adapter, before: Sequence[Effect]) -> list[Effect]:
+    elapsed = 0.0
+    while elapsed <= _ORACLE_TIMEOUT:
+        current = matching_effects(
+            effect_delta(before, await adapter.oracle.effects()),
+            adapter.expected_title,
+        )
+        if len(current) >= adapter.expected_count:
+            return current
+        await asyncio.sleep(_ORACLE_POLL)
+        elapsed += _ORACLE_POLL
+    return matching_effects(
+        effect_delta(before, await adapter.oracle.effects()),
+        adapter.expected_title,
+    )
