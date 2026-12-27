@@ -86,6 +86,8 @@ async def run_trial(adapter: Adapter, scenario: str) -> TrialResult:
                 )
         if scenario == "baseline":
             return await _run_baseline(adapter)
+        if scenario == "lost_reply":
+            return await _run_lost_reply(adapter)
         raise NotImplementedError(f"scenario {scenario} is not implemented")
     except Exception:
         return TrialResult(
@@ -114,6 +116,25 @@ async def _run_baseline(adapter: Adapter) -> TrialResult:
     if verdict is Verdict.SINGLE and delivery.is_error:
         verdict = Verdict.MISSING
     return _result(adapter, "baseline", verdict, observed, hint, None)
+
+
+async def _run_lost_reply(adapter: Adapter) -> TrialResult:
+    await adapter.oracle.reset()
+    async with Driver(adapter.command, adapter.env) as driver:
+        hint = await _tool_hint(driver, adapter)
+        before = await adapter.oracle.effects()
+        first = await driver.start_call(adapter.tool, _arguments(adapter))
+        discarded = await driver.discard(first)
+        second = await driver.call_tool(adapter.tool, _arguments(adapter))
+        after = await adapter.oracle.effects()
+    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    verdict = classify(
+        expected_count=adapter.expected_count,
+        observed_count=len(observed),
+        deliveries=[discarded, second],
+        repeat_explicit_error=second.is_error,
+    )
+    return _result(adapter, "lost_reply", verdict, observed, hint, None)
 
 
 async def _tool_hint(driver: Driver, adapter: Adapter) -> bool:

@@ -13,14 +13,11 @@ class SqliteOracle:
         self._db_path = db_path
 
     async def reset(self) -> None:
-        if self._db_path.exists():
-            self._db_path.unlink()
         self._db_path.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(self._db_path) as conn:
-            conn.execute(
-                "CREATE TABLE IF NOT EXISTS tickets (id INTEGER PRIMARY KEY, title TEXT NOT NULL)"
-            )
-            conn.commit()
+        for suffix in ("", "-wal", "-shm", "-journal"):
+            path = Path(str(self._db_path) + suffix) if suffix else self._db_path
+            if path.exists():
+                path.unlink()
 
     async def effects(self) -> list[Effect]:
         if not self._db_path.exists():
