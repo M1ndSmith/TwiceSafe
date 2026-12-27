@@ -94,6 +94,8 @@ async def run_trial(adapter: Adapter, scenario: str) -> TrialResult:
             return await _run_cancel_then_retry(adapter)
         if scenario == "restart_retry":
             return await _run_restart_retry(adapter)
+        if scenario == "concurrent":
+            return await _run_concurrent(adapter)
         raise NotImplementedError(f"scenario {scenario} is not implemented")
     except Exception:
         return TrialResult(
@@ -195,6 +197,32 @@ async def _run_cancel_then_retry(adapter: Adapter) -> TrialResult:
         repeat_explicit_error=second.is_error,
     )
     return _result(adapter, "cancel_then_retry", verdict, observed, hint, None)
+
+
+async def _run_concurrent(adapter: Adapter) -> TrialResult:
+    await adapter.oracle.reset()
+    async with Driver(adapter.command, adapter.env) as driver:
+        hint = await _tool_hint(driver, adapter)
+        before = await adapter.oracle.effects()
+        first = await driver.start_call(adapter.tool, _arguments(adapter))
+        if driver.reply_received(first):
+            await driver.wait(first)
+            return _result(adapter, "concurrent", Verdict.UNVERIFIABLE, [], hint, False)
+        second = await driver.start_call(adapter.tool, _arguments(adapter))
+        overlap = not driver.reply_received(first)
+        first_delivery = await driver.wait(first)
+        second_delivery = await driver.wait(second)
+        after = await adapter.oracle.effects()
+    if not overlap:
+        return _result(adapter, "concurrent", Verdict.UNVERIFIABLE, [], hint, False)
+    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    verdict = classify(
+        expected_count=adapter.expected_count,
+        observed_count=len(observed),
+        deliveries=[first_delivery, second_delivery],
+        repeat_explicit_error=second_delivery.is_error,
+    )
+    return _result(adapter, "concurrent", verdict, observed, hint, True)
 
 
 async def _run_restart_retry(adapter: Adapter) -> TrialResult:
