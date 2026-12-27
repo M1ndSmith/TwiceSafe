@@ -37,6 +37,7 @@ class TrialResult:
     claim_violation: bool
     effects: list[Effect]
     overlap_achieved: bool | None
+    trace: dict[str, object] | None = None
 
 
 def effect_delta(before: Sequence[Effect], after: Sequence[Effect]) -> list[Effect]:
