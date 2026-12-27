@@ -21,23 +21,28 @@ dev = [
     "ruff>=0.8",
 ]
 
-[tool.uv]
-package = false
+[tool.hatch.build.targets.wheel]
+packages = ["src/twicesafe"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src/twicesafe" = "twicesafe"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+pythonpath = ["src"]
 
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["fixtures", "tests"]
+files = ["src", "fixtures", "tests", "adapters"]
+mypy_path = "src"
 
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-src = ["fixtures", "tests"]
+src = ["src", "fixtures", "tests", "adapters"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
