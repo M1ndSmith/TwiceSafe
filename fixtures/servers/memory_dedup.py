@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import threading
 from pathlib import Path
 
 from mcp.server import MCPServer
@@ -11,6 +12,7 @@ from mcp.types import ToolAnnotations
 
 mcp = MCPServer("memory_dedup")
 _seen_titles: set[str] = set()
+_seen_lock = threading.Lock()
 
 
 def _db_path() -> Path:
@@ -35,16 +37,17 @@ def _connect() -> sqlite3.Connection:
     annotations=ToolAnnotations(read_only_hint=False, idempotent_hint=True),
 )
 def create_ticket(title: str) -> dict[str, str | int | bool]:
-    if title in _seen_titles:
-        return {"title": title, "inserted": False}
-    with _connect() as conn:
-        cursor = conn.execute("INSERT INTO tickets (title) VALUES (?)", (title,))
-        conn.commit()
-        ticket_id = cursor.lastrowid
-    if ticket_id is None:
-        raise RuntimeError("insert did not produce a row id")
-    _seen_titles.add(title)
-    return {"id": ticket_id, "title": title, "inserted": True}
+    with _seen_lock:
+        if title in _seen_titles:
+            return {"title": title, "inserted": False}
+        with _connect() as conn:
+            cursor = conn.execute("INSERT INTO tickets (title) VALUES (?)", (title,))
+            conn.commit()
+            ticket_id = cursor.lastrowid
+        if ticket_id is None:
+            raise RuntimeError("insert did not produce a row id")
+        _seen_titles.add(title)
+        return {"id": ticket_id, "title": title, "inserted": True}
 
 
 if __name__ == "__main__":
