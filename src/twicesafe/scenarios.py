@@ -92,6 +92,8 @@ async def run_trial(adapter: Adapter, scenario: str) -> TrialResult:
             return await _run_impatient_retry(adapter)
         if scenario == "cancel_then_retry":
             return await _run_cancel_then_retry(adapter)
+        if scenario == "restart_retry":
+            return await _run_restart_retry(adapter)
         raise NotImplementedError(f"scenario {scenario} is not implemented")
     except Exception:
         return TrialResult(
@@ -193,6 +195,32 @@ async def _run_cancel_then_retry(adapter: Adapter) -> TrialResult:
         repeat_explicit_error=second.is_error,
     )
     return _result(adapter, "cancel_then_retry", verdict, observed, hint, None)
+
+
+async def _run_restart_retry(adapter: Adapter) -> TrialResult:
+    await adapter.oracle.reset()
+    driver = Driver(adapter.command, adapter.env)
+    await driver.connect()
+    try:
+        hint = await _tool_hint(driver, adapter)
+        before = await adapter.oracle.effects()
+        await driver.start_call(adapter.tool, _arguments(adapter))
+        seen = await wait_for_effects(adapter, before)
+        if len(seen) < adapter.expected_count:
+            raise RuntimeError("restart_retry never observed the first effect")
+        await driver.restart()
+        second = await driver.call_tool(adapter.tool, _arguments(adapter))
+        after = await adapter.oracle.effects()
+    finally:
+        await driver.close()
+    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    verdict = classify(
+        expected_count=adapter.expected_count,
+        observed_count=len(observed),
+        deliveries=[second],
+        repeat_explicit_error=second.is_error,
+    )
+    return _result(adapter, "restart_retry", verdict, observed, hint, None)
 
 
 async def _wait_for_effect_or_reply(
