@@ -38,7 +38,11 @@ def make_adapter(name: str, work_dir: Path) -> Adapter:
     command = raw["command"]
     env = raw["env"]
     arguments = raw["arguments"]
-    if not isinstance(command, list) or not isinstance(env, dict) or not isinstance(arguments, dict):
+    if (
+        not isinstance(command, list)
+        or not isinstance(env, dict)
+        or not isinstance(arguments, dict)
+    ):
         raise TypeError(f"adapter {name} returned invalid launch fields")
     return Adapter(
         name=str(raw["name"]),
