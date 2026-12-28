@@ -1,4 +1,4 @@
-"""Shared helpers for M2 harness tests."""
+"""Shared helpers for harness tests."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ import importlib.util
 from pathlib import Path
 from types import ModuleType
 
+from twicesafe.adapter import load_adapter
 from twicesafe.oracle import Effect
-from twicesafe.oracles.sqlite import SqliteOracle
 from twicesafe.scenarios import Adapter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,28 +33,7 @@ def load_adapter_module(name: str) -> ModuleType:
 
 
 def make_adapter(name: str, work_dir: Path) -> Adapter:
-    raw = load_adapter_module(name).load(work_dir)
-    db_path = Path(str(raw["db_path"]))
-    command = raw["command"]
-    env = raw["env"]
-    arguments = raw["arguments"]
-    if (
-        not isinstance(command, list)
-        or not isinstance(env, dict)
-        or not isinstance(arguments, dict)
-    ):
-        raise TypeError(f"adapter {name} returned invalid launch fields")
-    return Adapter(
-        name=str(raw["name"]),
-        command=tuple(str(part) for part in command),
-        env={str(key): str(value) for key, value in env.items()},
-        tool=str(raw["tool"]),
-        arguments=dict(arguments),
-        oracle=SqliteOracle(db_path),
-        expected_title=str(raw["expected_title"]),
-        expected_count=int(raw["expected_count"]),
-        idempotent_hint=bool(raw["idempotent_hint"]),
-    )
+    return load_adapter(ADAPTERS / f"{name}.py", work_dir)
 
 
 def matching_effects(effects: list[Effect], title: str) -> list[Effect]:

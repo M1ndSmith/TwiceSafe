@@ -37,6 +37,7 @@ class Adapter:
     idempotent_hint: bool
     idempotency_key_arg: str | None = None
     key_honoured: bool = False
+    expected_match: Mapping[str, object] | None = None
 
 
 @dataclass(frozen=True)
@@ -58,6 +59,12 @@ def effect_delta(before: Sequence[Effect], after: Sequence[Effect]) -> list[Effe
             continue
         delta.append(effect)
     return delta
+
+
+def adapter_match(adapter: Adapter) -> Mapping[str, object]:
+    if adapter.expected_match is not None:
+        return adapter.expected_match
+    return {"title": adapter.expected_title}
 
 
 def matching_effects(
@@ -137,7 +144,7 @@ async def _run_baseline(adapter: Adapter) -> TrialResult:
         delivery = await driver.call_tool(adapter.tool, _arguments(adapter))
         after = await adapter.oracle.effects()
         events = list(driver.events)
-    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    observed = matching_effects(effect_delta(before, after), adapter_match(adapter))
     verdict = classify(
         expected_count=adapter.expected_count,
         observed_count=len(observed),
@@ -159,7 +166,7 @@ async def _run_lost_reply(adapter: Adapter) -> TrialResult:
         second = await driver.call_tool(adapter.tool, _arguments(adapter))
         after = await adapter.oracle.effects()
         events = list(driver.events)
-    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    observed = matching_effects(effect_delta(before, after), adapter_match(adapter))
     verdict = classify(
         expected_count=adapter.expected_count,
         observed_count=len(observed),
@@ -186,7 +193,7 @@ async def _run_impatient_retry(adapter: Adapter) -> TrialResult:
         events = list(driver.events)
     if not overlap:
         return _result(adapter, "impatient_retry", Verdict.UNVERIFIABLE, [], hint, False)
-    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    observed = matching_effects(effect_delta(before, after), adapter_match(adapter))
     verdict = classify(
         expected_count=adapter.expected_count,
         observed_count=len(observed),
@@ -215,7 +222,7 @@ async def _run_cancel_then_retry(adapter: Adapter) -> TrialResult:
         after = await adapter.oracle.effects()
         events = list(driver.events)
     deliveries = [second] if first_delivery is None else [first_delivery, second]
-    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    observed = matching_effects(effect_delta(before, after), adapter_match(adapter))
     verdict = classify(
         expected_count=adapter.expected_count,
         observed_count=len(observed),
@@ -242,7 +249,7 @@ async def _run_concurrent(adapter: Adapter) -> TrialResult:
         events = list(driver.events)
     if not overlap:
         return _result(adapter, "concurrent", Verdict.UNVERIFIABLE, [], hint, False)
-    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    observed = matching_effects(effect_delta(before, after), adapter_match(adapter))
     verdict = classify(
         expected_count=adapter.expected_count,
         observed_count=len(observed),
@@ -269,7 +276,7 @@ async def _run_restart_retry(adapter: Adapter) -> TrialResult:
         events = list(driver.events)
     finally:
         await driver.close()
-    observed = matching_effects(effect_delta(before, after), adapter.expected_title)
+    observed = matching_effects(effect_delta(before, after), adapter_match(adapter))
     verdict = classify(
         expected_count=adapter.expected_count,
         observed_count=len(observed),
@@ -291,7 +298,7 @@ async def _wait_for_effect_or_reply(
             return "reply"
         current = matching_effects(
             effect_delta(before, await adapter.oracle.effects()),
-            adapter.expected_title,
+            adapter_match(adapter),
         )
         if len(current) >= adapter.expected_count:
             return "effect"
@@ -373,7 +380,7 @@ async def wait_for_effects(adapter: Adapter, before: Sequence[Effect]) -> list[E
     while elapsed <= _ORACLE_TIMEOUT:
         current = matching_effects(
             effect_delta(before, await adapter.oracle.effects()),
-            adapter.expected_title,
+            adapter_match(adapter),
         )
         if len(current) >= adapter.expected_count:
             return current
@@ -381,5 +388,5 @@ async def wait_for_effects(adapter: Adapter, before: Sequence[Effect]) -> list[E
         elapsed += _ORACLE_POLL
     return matching_effects(
         effect_delta(before, await adapter.oracle.effects()),
-        adapter.expected_title,
+        adapter_match(adapter),
     )

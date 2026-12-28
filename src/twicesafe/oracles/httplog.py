@@ -16,6 +16,7 @@ class HttpLogOracle:
         self._requests: list[dict[str, object]] = []
         self._server: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
+        self._ensure_server()
 
     @property
     def url(self) -> str:

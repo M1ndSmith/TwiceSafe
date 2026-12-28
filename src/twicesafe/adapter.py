@@ -8,6 +8,10 @@ from pathlib import Path
 from types import ModuleType
 from urllib.parse import urlparse
 
+from twicesafe.oracle import Oracle
+from twicesafe.oracles.filesystem import FilesystemOracle
+from twicesafe.oracles.git import GitKind, GitOracle
+from twicesafe.oracles.httplog import HttpLogOracle
 from twicesafe.oracles.sqlite import SqliteOracle
 from twicesafe.scenarios import Adapter
 
@@ -51,21 +55,70 @@ def _adapter_from_mapping(path: Path, raw: Mapping[str, object]) -> Adapter:
         or not isinstance(arguments, dict)
     ):
         raise TypeError(f"adapter {path} returned invalid launch fields")
-    db_path = Path(str(raw["db_path"]))
+    oracle_kind = str(raw.get("oracle", "sqlite"))
+    oracle, expected_match, expected_title = _oracle_from_mapping(path, raw, oracle_kind)
+    env_map = {str(key): str(value) for key, value in env.items()}
+    if isinstance(oracle, HttpLogOracle):
+        env_map.setdefault("TWICESAFE_HTTP_URL", oracle.url)
     key_arg = raw.get("idempotency_key_arg")
     return Adapter(
         name=str(raw["name"]),
         command=tuple(str(part) for part in command),
-        env={str(key): str(value) for key, value in env.items()},
+        env=env_map,
         tool=str(raw["tool"]),
         arguments=dict(arguments),
-        oracle=SqliteOracle(db_path),
-        expected_title=str(raw["expected_title"]),
+        oracle=oracle,
+        expected_title=expected_title,
         expected_count=_as_int(raw["expected_count"]),
         idempotent_hint=bool(raw["idempotent_hint"]),
         idempotency_key_arg=None if key_arg is None else str(key_arg),
         key_honoured=bool(raw.get("key_honoured", False)),
+        expected_match=expected_match,
     )
+
+
+def _oracle_from_mapping(
+    path: Path,
+    raw: Mapping[str, object],
+    oracle_kind: str,
+) -> tuple[Oracle, dict[str, object], str]:
+    if oracle_kind == "sqlite":
+        db_path = Path(str(raw["db_path"]))
+        expected_title = str(raw["expected_title"])
+        match = _expected_match(raw, {"title": expected_title})
+        return SqliteOracle(db_path), match, expected_title
+    config = raw.get("oracle_config")
+    if not isinstance(config, dict):
+        raise TypeError(f"adapter {path} oracle_config must be a mapping")
+    marker = str(config.get("marker", raw.get("expected_title", "repeat-delivery")))
+    if oracle_kind == "filesystem":
+        root = Path(str(config["root"]))
+        match = _expected_match(raw, {"marker": marker})
+        return FilesystemOracle(root, marker), match, marker
+    if oracle_kind == "git":
+        repo = Path(str(config["repo"]))
+        kind_raw = str(config.get("kind", "commit"))
+        if kind_raw not in {"commit", "branch"}:
+            raise ValueError("git oracle kind must be commit or branch")
+        kind: GitKind = "commit" if kind_raw == "commit" else "branch"
+        match = _expected_match(raw, {"marker": marker, "kind": kind})
+        return GitOracle(repo, kind=kind, marker=marker), match, marker
+    if oracle_kind == "httplog":
+        match = _expected_match(raw, {"marker": marker})
+        return HttpLogOracle(marker), match, marker
+    raise ValueError(f"adapter {path} has unknown oracle {oracle_kind}")
+
+
+def _expected_match(
+    raw: Mapping[str, object],
+    default: dict[str, object],
+) -> dict[str, object]:
+    match = raw.get("expected_match")
+    if match is None:
+        return default
+    if not isinstance(match, dict):
+        raise TypeError("expected_match must be a mapping")
+    return {str(key): value for key, value in match.items()}
 
 
 def _as_int(value: object) -> int:
