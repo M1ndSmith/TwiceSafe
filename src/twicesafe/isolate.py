@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import os
 import subprocess
+import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
@@ -61,6 +62,16 @@ def kill_container(name: str) -> None:
         check=False,
         capture_output=True,
     )
+    for _ in range(50):
+        listed = subprocess.run(
+            ["docker", "ps", "-aq", "-f", f"name=^{name}$"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if listed.stdout.strip() == "":
+            return
+        time.sleep(0.1)
 
 
 def container_name_from_command(command: Sequence[str]) -> str | None:

@@ -2,15 +2,23 @@
 
 from __future__ import annotations
 
+import shutil
+from collections.abc import Sequence
 from pathlib import Path
 
 from twicesafe.oracle import Effect
 
 
 class FilesystemOracle:
-    def __init__(self, root: Path, marker: str) -> None:
+    def __init__(
+        self,
+        root: Path,
+        marker: str,
+        reset_paths: Sequence[Path] = (),
+    ) -> None:
         self._root = root
         self._marker = marker
+        self._reset_paths = tuple(reset_paths)
 
     async def reset(self) -> None:
         self._root.mkdir(parents=True, exist_ok=True)
@@ -19,6 +27,11 @@ class FilesystemOracle:
                 path.unlink()
             elif path.is_dir():
                 path.rmdir()
+        for path in self._reset_paths:
+            if path.is_dir() and not path.is_symlink():
+                shutil.rmtree(path)
+            elif path.exists() or path.is_symlink():
+                path.unlink()
 
     async def effects(self) -> list[Effect]:
         if not self._root.exists():

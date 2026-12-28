@@ -11,7 +11,7 @@ from twicesafe.driver import Delivery, Driver, InFlight
 from twicesafe.oracle import Effect, Oracle
 from twicesafe.verdict import Verdict, claim_violation
 
-_ORACLE_TIMEOUT = 10.0
+_ORACLE_TIMEOUT = 60.0
 _ORACLE_POLL = 0.01
 
 SCENARIOS = (

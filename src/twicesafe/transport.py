@@ -72,6 +72,7 @@ class StdioTransport:
     async def start(self) -> None:
         if self._process is not None:
             raise RuntimeError("transport already started")
+        self._kill_named_container()
         self._incoming = asyncio.Queue()
         kwargs: dict[str, Any] = {
             "stdin": asyncio.subprocess.PIPE,

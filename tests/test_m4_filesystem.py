@@ -31,3 +31,14 @@ async def test_filesystem_append_counts_each_marker(tmp_path: Path) -> None:
     assert len(effects) == 2
     await oracle.reset()
     assert await oracle.effects() == []
+
+
+async def test_filesystem_reset_clears_extra_paths(tmp_path: Path) -> None:
+    notes = tmp_path / "notes"
+    index = tmp_path / "memory.db"
+    notes.mkdir()
+    index.write_text("stale-index", encoding="utf-8")
+    oracle = FilesystemOracle(notes, marker="repeat-delivery", reset_paths=(index,))
+    await oracle.reset()
+    assert not index.exists()
+    assert notes.exists()
