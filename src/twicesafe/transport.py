@@ -10,6 +10,8 @@ import sys
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from twicesafe.isolate import container_name_from_command, kill_container
+
 DEFAULT_INHERITED_ENV_VARS = (
     (
         "APPDATA",
@@ -113,11 +115,13 @@ class StdioTransport:
         except TimeoutError:
             await self._terminate_tree(process)
         await self._finish_reader()
+        self._kill_named_container()
         self._process = None
 
     async def kill(self) -> None:
         process = self._process
         if process is None:
+            self._kill_named_container()
             return
         await self._kill_tree(process)
         try:
@@ -125,6 +129,7 @@ class StdioTransport:
         except TimeoutError:
             pass
         await self._finish_reader()
+        self._kill_named_container()
         self._process = None
 
     async def restart(self) -> None:
@@ -212,3 +217,8 @@ class StdioTransport:
             os.killpg(pid, sig)
         except ProcessLookupError:
             return
+
+    def _kill_named_container(self) -> None:
+        name = container_name_from_command(self._command)
+        if name is not None:
+            kill_container(name)

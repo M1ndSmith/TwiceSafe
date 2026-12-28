@@ -8,6 +8,7 @@ from pathlib import Path
 from types import ModuleType
 from urllib.parse import urlparse
 
+from twicesafe.isolate import container_name, isolate_command
 from twicesafe.oracle import Oracle
 from twicesafe.oracles.filesystem import FilesystemOracle
 from twicesafe.oracles.git import GitKind, GitOracle
@@ -60,10 +61,29 @@ def _adapter_from_mapping(path: Path, raw: Mapping[str, object]) -> Adapter:
     env_map = {str(key): str(value) for key, value in env.items()}
     if isinstance(oracle, HttpLogOracle):
         env_map.setdefault("TWICESAFE_HTTP_URL", oracle.url)
+    launch = [str(part) for part in command]
+    isolate = raw.get("isolate")
+    if isolate is not None:
+        if not isinstance(isolate, dict):
+            raise TypeError(f"adapter {path} isolate must be a mapping")
+        work_dir = Path(str(raw.get("work_dir", "")))
+        if not str(work_dir):
+            raise TypeError(f"adapter {path} isolate requires work_dir")
+        network_raw = isolate.get("network", [])
+        if not isinstance(network_raw, list):
+            raise TypeError(f"adapter {path} isolate network must be a list")
+        launch = isolate_command(
+            launch,
+            image=str(isolate["image"]),
+            work_dir=work_dir,
+            name=container_name(work_dir),
+            network=[str(item) for item in network_raw],
+            env=env_map,
+        )
     key_arg = raw.get("idempotency_key_arg")
     return Adapter(
         name=str(raw["name"]),
-        command=tuple(str(part) for part in command),
+        command=tuple(launch),
         env=env_map,
         tool=str(raw["tool"]),
         arguments=dict(arguments),
