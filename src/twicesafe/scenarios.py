@@ -60,8 +60,20 @@ def effect_delta(before: Sequence[Effect], after: Sequence[Effect]) -> list[Effe
     return delta
 
 
-def matching_effects(effects: Sequence[Effect], title: str) -> list[Effect]:
-    return [effect for effect in effects if effect.data.get("title") == title]
+def matching_effects(
+    effects: Sequence[Effect],
+    match: str | Mapping[str, object],
+) -> list[Effect]:
+    expected: Mapping[str, object]
+    if isinstance(match, str):
+        expected = {"title": match}
+    else:
+        expected = match
+    return [
+        effect
+        for effect in effects
+        if all(effect.data.get(key) == value for key, value in expected.items())
+    ]
 
 
 def classify(
