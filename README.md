@@ -31,11 +31,13 @@ That writes `adapters/demo.py`.
 
 An adapter is executable Python. twicesafe loads the file from disk and calls `load(work_dir)`. It never fetches an adapter from a URL.
 
-`load(work_dir)` returns the launch command, environment, tool name, arguments, database path, expected title and count, and `idempotent_hint`. If the adapter also declares `idempotency_key_arg`, each scenario runs twice: once without the key, and once with the same key on both deliveries. The fixture adapters in `adapters/` declare no key.
+`load(work_dir)` returns the launch command, environment, tool name, arguments, expected count, and `idempotent_hint`. SQLite adapters also return `db_path` and `expected_title`. Other oracles set `oracle` to `filesystem`, `git`, or `httplog` and supply `oracle_config`. `expected_match` is the field map used to count effects. SQLite fixtures keep matching on `{title: ...}` through `expected_title`. If the adapter also declares `idempotency_key_arg`, each scenario runs twice: once without the key, and once with the same key on both deliveries. The fixture adapters in `adapters/` declare no key.
+
+Public-server adapters also set `isolate` with a container image and a `network` allow-list. An empty list means `--network none`. The harness starts those servers with `docker run --rm -i`, mounts the trial work directory, and kills the named container on stop and on `restart_retry`. M1 fixtures stay uncontained local processes.
 
 Each trial gets a fresh temporary work directory. Reports and traces omit environment values and credentials.
 
-## What M1–M3 test
+## What M1–M4 test
 
 M1 ships four local SQLite fixture servers:
 
@@ -48,6 +50,8 @@ M2 is the harness. On stdio it probes with `server/discover` and falls back to `
 
 M3 adds this CLI, a terminal table, and a JSON report with `schema_version: 1`. Each scenario reports verdict counts, the duplication rate, and a 95% Wilson interval. Every `DUPLICATED` trial includes a minimal replayable trace: adapter path, scenario, tool, arguments, request ids, delivery events, and observed effects.
 
+M4 judges real local MCP servers from oracle snapshots. A filesystem oracle counts marker occurrences under a temp root, so overwrite of the same content is one effect and append of the same text twice is two effects. A git oracle counts commits or branches. An HTTP-log oracle counts matching requests to a local fake API. Public servers run in a container with no network unless the adapter lists what it needs. Survey results are in [`docs/results.md`](docs/results.md).
+
 Exit codes, checked in this order:
 
 - `2` usage error or any `HARNESS_ERROR`
@@ -57,7 +61,7 @@ Exit codes, checked in this order:
 
 ## What a pass does not prove
 
-Zero duplicates in N trials is an upper bound from the Wilson interval. It is not proof of safety. A later trial, a slower machine, or a different overlap window can still produce a duplicate. M3 runs local fixture adapters only. Filesystem and HTTP oracles, public servers, and container isolation are later work.
+Zero duplicates in N trials is an upper bound from the Wilson interval. It is not proof of safety. A later trial, a slower machine, or a different overlap window can still produce a duplicate. A public-server pass is still that upper bound. Streamable HTTP, a GitHub Action, and an `@idempotent` decorator are later work.
 
 ## Closest existing tool
 
