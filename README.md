@@ -19,6 +19,14 @@ List tools on a stdio server:
 uv run twicesafe list-tools -- python fixtures/servers/durable_unique.py
 ```
 
+List tools on a local Streamable HTTP server that is already listening:
+
+```bash
+uv run twicesafe list-tools --url http://127.0.0.1:8000/mcp
+```
+
+`--url` accepts localhost only.
+
 Write an adapter template:
 
 ```bash
@@ -31,13 +39,15 @@ That writes `adapters/demo.py`.
 
 An adapter is executable Python. twicesafe loads the file from disk and calls `load(work_dir)`. It never fetches an adapter from a URL.
 
-`load(work_dir)` returns the launch command, environment, tool name, arguments, expected count, and `idempotent_hint`. SQLite adapters also return `db_path` and `expected_title`. Other oracles set `oracle` to `filesystem`, `git`, or `httplog` and supply `oracle_config`. `expected_match` is the field map used to count effects. SQLite fixtures keep matching on `{title: ...}` through `expected_title`. If the adapter also declares `idempotency_key_arg`, each scenario runs twice: once without the key, and once with the same key on both deliveries. The fixture adapters in `adapters/` declare no key.
+`load(work_dir)` returns the launch command, environment, tool name, arguments, expected count, and `idempotent_hint`. SQLite adapters also return `db_path` and `expected_title`. Other oracles set `oracle` to `filesystem`, `git`, or `httplog` and supply `oracle_config`. `expected_match` is the field map used to count effects. SQLite fixtures keep matching on `{title: ...}` through `expected_title`. If the adapter also declares `idempotency_key_arg`, each scenario runs twice: once without the key, and once with the same key on both deliveries. The stdio fixture adapters in `adapters/` declare no key.
+
+The default transport is stdio. An HTTP adapter sets `transport` to `streamable-http`, a localhost `url`, and a `command` that starts the server. The HTTP fixture adapters listen on `127.0.0.1` only.
 
 Public-server adapters also set `isolate` with a container image and a `network` allow-list. An empty list means `--network none`. The harness starts those servers with `docker run --rm -i`, mounts the trial work directory, and kills the named container on stop and on `restart_retry`. M1 fixtures stay uncontained local processes.
 
 Each trial gets a fresh temporary work directory. Reports and traces omit environment values and credentials.
 
-## What M1–M4 test
+## What M1–M5 test
 
 M1 ships four local SQLite fixture servers:
 
@@ -52,6 +62,12 @@ M3 adds this CLI, a terminal table, and a JSON report with `schema_version: 1`. 
 
 M4 judges real local MCP servers from oracle snapshots. A filesystem oracle counts marker occurrences under a temp root, so overwrite of the same content is one effect and append of the same text twice is two effects. A git oracle counts commits or branches. An HTTP-log oracle counts matching requests to a local fake API. Public servers run in a container with no network unless the adapter lists what it needs. Survey results are in [`docs/results.md`](docs/results.md).
 
+M5 adds Streamable HTTP, a GitHub Action, and an `@idempotent` decorator. HTTP fixtures reuse the four SQLite servers. `lost_reply` still discards the reply and resends with a new id. `restart_retry` still kills the server process, restarts it, and resends. `impatient_retry` still leaves the first call running. Cancel depends on era: handshake HTTP posts `notifications/cancelled`; modern HTTP aborts the in-flight POST. HTTP tests expect the same verdicts as the stdio table. Overlap that cannot be achieved stays `UNVERIFIABLE`.
+
+`.github/workflows/ci.yml` runs `uv sync`, `ruff check`, `mypy --strict`, and `pytest`. CI does not run the M4 public-server survey.
+
+`@idempotent` stores results in SQLite under an atomic unique key. The same key and the same arguments replay the stored result. The same key and different arguments raise `IdempotencyConflict` and do not run the new arguments. After the TTL, the key is treated as new. A crash after the effect and before the record is committed can run the effect again on retry. That is at-least-once execution. The decorator does not provide exactly-once execution. `fixtures/servers/keyed_idempotent.py` uses the decorator. Without a key, repeats may duplicate. With the same key, repeats stay `SINGLE` unless that crash window produces a documented duplicate.
+
 Exit codes, checked in this order:
 
 - `2` usage error or any `HARNESS_ERROR`
@@ -61,7 +77,7 @@ Exit codes, checked in this order:
 
 ## What a pass does not prove
 
-Zero duplicates in N trials is an upper bound from the Wilson interval. It is not proof of safety. A later trial, a slower machine, or a different overlap window can still produce a duplicate. A public-server pass is still that upper bound. Streamable HTTP, a GitHub Action, and an `@idempotent` decorator are later work.
+Zero duplicates in N trials is an upper bound from the Wilson interval. It is not proof of safety. A later trial, a slower machine, or a different overlap window can still produce a duplicate. A public-server pass is still that upper bound. An HTTP pass is still that upper bound.
 
 ## Closest existing tool
 
