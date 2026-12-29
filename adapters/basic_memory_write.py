@@ -29,6 +29,10 @@ def load(work_dir: Path) -> dict[str, object]:
             f"{work_dir}:{work_dir}",
             "-e",
             f"HOME={work_dir}",
+            "-e",
+            "FASTEMBED_CACHE_PATH=/opt/fastembed_cache",
+            "-e",
+            "BASIC_MEMORY_SEMANTIC_EMBEDDING_CACHE_DIR=/opt/fastembed_cache",
             IMAGE,
             "basic-memory",
             "project",
@@ -43,7 +47,11 @@ def load(work_dir: Path) -> dict[str, object]:
     return {
         "name": "basic_memory_write",
         "command": ["basic-memory", "mcp"],
-        "env": {"HOME": str(work_dir)},
+        "env": {
+            "HOME": str(work_dir),
+            "FASTEMBED_CACHE_PATH": "/opt/fastembed_cache",
+            "BASIC_MEMORY_SEMANTIC_EMBEDDING_CACHE_DIR": "/opt/fastembed_cache",
+        },
         "tool": "bm_write",
         "arguments": {
             "project": PROJECT,

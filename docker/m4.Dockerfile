@@ -15,3 +15,8 @@ RUN npm install -g \
 RUN python3 -m pip install --no-cache-dir \
     mcp-server-git==2026.12.25 \
     basic-memory==1.1.0
+
+ENV FASTEMBED_CACHE_PATH=/opt/fastembed_cache
+RUN mkdir -p /opt/fastembed_cache \
+    && python3 -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5')" \
+    && chmod -R a+rX /opt/fastembed_cache

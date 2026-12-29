@@ -37,8 +37,9 @@ DEFAULT_INHERITED_ENV_VARS = (
     else ("HOME", "LOGNAME", "PATH", "SHELL", "TERM", "USER")
 )
 
-_STOP_TIMEOUT = 2.0
-_KILL_TIMEOUT = 2.0
+_STOP_TIMEOUT = 5.0
+_KILL_TIMEOUT = 5.0
+_STDIN_CLOSE_TIMEOUT = 1.0
 
 
 def merged_environment(overrides: Mapping[str, str]) -> dict[str, str]:
@@ -104,19 +105,27 @@ class StdioTransport:
     async def stop(self) -> None:
         process = self._process
         if process is None:
+            self._kill_named_container()
             return
         if process.stdin is not None:
             process.stdin.close()
             try:
-                await process.stdin.wait_closed()
-            except (BrokenPipeError, ConnectionResetError):
+                await asyncio.wait_for(
+                    process.stdin.wait_closed(),
+                    timeout=_STDIN_CLOSE_TIMEOUT,
+                )
+            except (TimeoutError, BrokenPipeError, ConnectionResetError):
                 pass
         try:
             await asyncio.wait_for(process.wait(), timeout=_STOP_TIMEOUT)
         except TimeoutError:
             await self._terminate_tree(process)
-        await self._finish_reader()
         self._kill_named_container()
+        try:
+            await asyncio.wait_for(process.wait(), timeout=_KILL_TIMEOUT)
+        except TimeoutError:
+            await self._kill_tree(process)
+        await self._finish_reader()
         self._process = None
 
     async def kill(self) -> None:
@@ -125,12 +134,12 @@ class StdioTransport:
             self._kill_named_container()
             return
         await self._kill_tree(process)
+        self._kill_named_container()
         try:
             await asyncio.wait_for(process.wait(), timeout=_KILL_TIMEOUT)
         except TimeoutError:
             pass
         await self._finish_reader()
-        self._kill_named_container()
         self._process = None
 
     async def restart(self) -> None:
