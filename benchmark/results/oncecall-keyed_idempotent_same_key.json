@@ -1,0 +1,35 @@
+{
+  "_config": "/tmp/bench-oncecall-keyed_idempotent_same_key-702ttzgf/oncecall.toml",
+  "_exit_code": 0,
+  "_stderr": "",
+  "command": "oncecall check --stdio python --config oncecall.toml  # stdio command shortened to its program",
+  "date": "2026-12-29",
+  "no_evidence": [],
+  "oncecall": "0.1.0",
+  "repeats": 0,
+  "reports": [
+    {
+      "arguments": {
+        "idempotency_key": "***",
+        "title": "repeat-delivery-{tag}"
+      },
+      "case": "create_ticket",
+      "hint_false": false,
+      "hints": {
+        "destructiveHint": null,
+        "idempotentHint": false,
+        "readOnlyHint": false
+      },
+      "keyless_retry": "safe",
+      "notes": [],
+      "optional": false,
+      "same_key_retry": "safe",
+      "tool": "create_ticket"
+    }
+  ],
+  "result": "pass",
+  "rounds": 2,
+  "schema_version": "1",
+  "target": "python",
+  "tools": 1
+}

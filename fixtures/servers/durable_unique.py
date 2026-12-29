@@ -8,6 +8,7 @@ from pathlib import Path
 
 from mcp.server import MCPServer
 from mcp.types import ToolAnnotations
+from ticket_list import ticket_listing
 
 mcp = MCPServer("durable_unique")
 
@@ -43,6 +44,13 @@ def create_ticket(title: str) -> dict[str, str | int | bool]:
     if row is None:
         raise RuntimeError("ticket row missing after insert")
     return {"id": int(row[0]), "title": title, "inserted": inserted}
+
+
+@mcp.tool(
+    annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
+)
+def list_tickets() -> dict[str, object]:
+    return ticket_listing(_connect)
 
 
 if __name__ == "__main__":

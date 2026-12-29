@@ -1,0 +1,21 @@
+[fixture]
+name = "keyed_idempotent"
+command = ["/home/m1ndsmith/Desktop/twicesafe/.venv/bin/python", "/home/m1ndsmith/Desktop/twicesafe/fixtures/servers/keyed_idempotent.py"]
+
+[fixture.env]
+TWICESAFE_DB = "{state}/tickets.db"
+PYTHONPATH = "/home/m1ndsmith/Desktop/twicesafe/src"
+
+[state]
+locations = ["sqlite:tickets.db"]
+
+[[adapters]]
+kind = "sqlite"
+label = "tickets.db"
+seed = "tickets_keyed.sql"
+business = ["tickets"]
+mask = [{ region = "records", column = "created_at", kind = "timestamp" }]
+
+[[tools]]
+name = "create_ticket"
+arguments = { title = "repeat-delivery" }

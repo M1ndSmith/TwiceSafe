@@ -1,0 +1,148 @@
+{
+  "_exit_code": 0,
+  "_stderr": "  PASS create_ticket (create_ticket)\n",
+  "_stdout": "{\n  \"verdict\": \"pass\",\n  \"cases\": 1,\n  \"toolCoverage\": 0.5,\n  \"certificateSha256\": \"4f5560ab10d82ad2fd2c61f6c46d778b93f113fc3e795ceb45eb4278d4438102\",\n  \"report\": \"/tmp/bench-safesink-memory_dedup-7_g3sj7f/safesink-report.json\"\n}\n",
+  "cases": [
+    {
+      "ambiguousResult": {
+        "classifications": {
+          "committed-result-lost": 1
+        },
+        "completedTrials": 1,
+        "configuredTrials": 1,
+        "interferingTrials": [],
+        "mode": "drop-result-after-response",
+        "observerControlRounds": 1,
+        "timeoutMs": 1000,
+        "trials": [
+          {
+            "calls": [
+              {
+                "contentTypes": [
+                  "text"
+                ],
+                "isError": false,
+                "number": 1,
+                "outcome": "response-discarded-at-verifier-boundary",
+                "structuredContentPresent": true
+              },
+              {
+                "contentTypes": [
+                  "text"
+                ],
+                "isError": false,
+                "number": 2,
+                "structuredContentPresent": true
+              }
+            ],
+            "classification": "committed-result-lost",
+            "deltas": {
+              "firstCall": [
+                {
+                  "changed": true,
+                  "counts": {
+                    "created": 0,
+                    "deleted": 0,
+                    "modified": 0
+                  },
+                  "destructive": false,
+                  "digestsRedacted": true,
+                  "kind": "sqlite-query",
+                  "observer_id": "tickets",
+                  "world": "closed"
+                }
+              ],
+              "retry": [
+                {
+                  "changed": false,
+                  "counts": {
+                    "created": 0,
+                    "deleted": 0,
+                    "modified": 0
+                  },
+                  "destructive": false,
+                  "digestsRedacted": true,
+                  "kind": "sqlite-query",
+                  "observer_id": "tickets",
+                  "world": "closed"
+                }
+              ]
+            },
+            "observerControl": {
+              "interference": false,
+              "rounds": 1,
+              "skipped": false,
+              "unstableObservers": []
+            },
+            "trial": 1
+          }
+        ]
+      },
+      "argumentKeys": [
+        "title"
+      ],
+      "argumentShapeSha256": "a387a0aa0c19a8f9d0d248f0d33747bf67a2f9fa7bb70440bc3f5b9d481120c3",
+      "calls": [],
+      "declarations": {
+        "idempotentHint": {
+          "source": "mcp-tool-annotation",
+          "value": true
+        },
+        "readOnlyHint": {
+          "source": "mcp-tool-annotation",
+          "value": false
+        }
+      },
+      "deltas": {
+        "firstCall": [],
+        "retry": []
+      },
+      "durationMs": 10,
+      "id": "create_ticket",
+      "inconclusive": [],
+      "passed": true,
+      "tool": "create_ticket",
+      "violations": []
+    }
+  ],
+  "certificateSha256": "4f5560ab10d82ad2fd2c61f6c46d778b93f113fc3e795ceb45eb4278d4438102",
+  "coverage": {
+    "listedTools": 2,
+    "ratio": 0.5,
+    "tested": [
+      "create_ticket"
+    ],
+    "testedTools": 1,
+    "unknown": [],
+    "untested": [
+      "list_tickets"
+    ]
+  },
+  "durationMs": 955,
+  "fatalError": null,
+  "generatedAt": "2026-12-29T11:31:02.949199Z",
+  "limitations": [
+    "Only configured observers define the observable side-effect boundary.",
+    "External reads cannot be inferred from state snapshots.",
+    "HTTP JSON observers detect state change but cannot classify deletion."
+  ],
+  "manifest": {
+    "path": "safesink.json",
+    "sha256": "e82a65634f7d543d47f38600c3f88936e9a45929ed9210acf06e470d18122166"
+  },
+  "policyViolations": [],
+  "runtime": {
+    "platform": "Linux",
+    "pythonVersion": "3.12.3",
+    "version": "0.4.3"
+  },
+  "schemaVersion": "effectfence.mcp.report.v1",
+  "server": {
+    "name": "memory_dedup",
+    "negotiated_protocol_version": "2025-11-25",
+    "requested_protocol_version": "2025-11-25",
+    "stderr_present": false,
+    "version": ""
+  },
+  "verdict": "pass"
+}

@@ -1,0 +1,20 @@
+[fixture]
+name = "race_check_insert"
+command = ["/home/m1ndsmith/Desktop/twicesafe/.venv/bin/python", "/home/m1ndsmith/Desktop/twicesafe/fixtures/servers/race_check_insert.py"]
+
+[fixture.env]
+TWICESAFE_DB = "{state}/tickets.db"
+PYTHONPATH = "/home/m1ndsmith/Desktop/twicesafe/src"
+
+[state]
+locations = ["sqlite:tickets.db"]
+
+[[adapters]]
+kind = "sqlite"
+label = "tickets.db"
+seed = "tickets.sql"
+business = ["tickets"]
+
+[[tools]]
+name = "create_ticket"
+arguments = { title = "repeat-delivery" }

@@ -1,0 +1,20 @@
+server:
+  command: /home/m1ndsmith/Desktop/twicesafe/.venv/bin/python
+  args:
+    - /home/m1ndsmith/Desktop/twicesafe/fixtures/servers/keyed_idempotent.py
+  env:
+    TWICESAFE_DB: /tmp/bench-mcp-rig-keyed_idempotent-8467_e3y/tickets.db
+    PYTHONPATH: /home/m1ndsmith/Desktop/twicesafe/src
+    PATH: /home/m1ndsmith/Desktop/twicesafe/.venv/bin:/usr/share/cursor/resources/app/node_modules/@cursor/ripgrep-linux-x64/bin:/home/m1ndsmith/.local/bin:/home/m1ndsmith/.bun/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/m1ndsmith/.nvm/versions/node/v25.9.0/bin:/opt/ros/jazzy/bin:/home/m1ndsmith/.opencode/bin:/home/m1ndsmith/.cargo/bin:/home/m1ndsmith/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+tests:
+  - name: lost reply retry
+    call: create_ticket
+    args: {title: repeat-delivery}
+    fault: drop_response
+    timeout_s: 5
+    retry:
+      attempts: 1
+    verify:
+      - call: list_tickets
+        expect:
+          json_path: {count: 1}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "effectfence.mcp.v1",
+  "server": {
+    "transport": "stdio",
+    "command": [
+      "/home/m1ndsmith/Desktop/twicesafe/.venv/bin/python",
+      "/home/m1ndsmith/Desktop/twicesafe/fixtures/servers/durable_unique.py"
+    ],
+    "cwd": "/home/m1ndsmith/Desktop/twicesafe/fixtures/servers",
+    "env": {
+      "TWICESAFE_DB": "/tmp/bench-safesink-durable_unique-z2tb0xux/tickets.db",
+      "PYTHONPATH": "/home/m1ndsmith/Desktop/twicesafe/src"
+    },
+    "startupTimeoutSeconds": 15,
+    "requestTimeoutSeconds": 30
+  },
+  "observers": [
+    {
+      "id": "tickets",
+      "kind": "sqlite-query",
+      "database": "/tmp/bench-safesink-durable_unique-z2tb0xux/tickets.db",
+      "query": "SELECT id, title FROM tickets ORDER BY id"
+    }
+  ],
+  "cases": [
+    {
+      "id": "create_ticket",
+      "tool": "create_ticket",
+      "arguments": {
+        "title": "repeat-delivery"
+      },
+      "ambiguousResultFault": {
+        "mode": "drop-result-after-response",
+        "trials": 1
+      }
+    }
+  ]
+}

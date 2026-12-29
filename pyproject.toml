@@ -39,13 +39,15 @@ pythonpath = ["src"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["src", "fixtures", "tests", "adapters"]
+files = ["src", "fixtures", "tests", "adapters", "benchmark"]
 mypy_path = "src"
+exclude = ["benchmark/\\.venv"]
 
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-src = ["src", "fixtures", "tests", "adapters"]
+src = ["src", "fixtures", "tests", "adapters", "benchmark"]
+extend-exclude = ["benchmark/.venv"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

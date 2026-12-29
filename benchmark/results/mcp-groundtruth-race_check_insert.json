@@ -1,0 +1,3808 @@
+{
+  "_copied_db": "/tmp/bench-mcp-groundtruth-race_check_insert-gti06091/tickets.db",
+  "_copy_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    2,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2
+  ],
+  "_exit_code": 0,
+  "_stderr": "",
+  "_stdout": "race_check_insert  run 20261229T113356447785Z-race_check_insert  (3 runs)\n  scope: fixture server written for mcpgt; not a third-party server\n  reset: verified\n  coverage: complete\n  control sessions: stable\n\n  tool                 test                     declared   verdict                                      observed                   expected\n  -----------------------------------------------------------------------------------------------------------------------------------------\n  create_ticket        sequential_idempotence   true       PASS                                         idempotent=holds           -\n  create_ticket        concurrent_idempotence   true       VIOLATION                                    idempotent=fails           -\n                         attempts: single_connection: 20/20 diverged, overlap in_flight 0 unverified 20 none 0; two_process: 20/20 diverged, overlap in_flight 20 unverified 0 none 0; produced by: single_connection, two_process\n  create_ticket        read_only                false      NOT_APPLICABLE:PERMISSIVE_DECLARATION        read_only=fails            -\n  create_ticket        destructive              absent     INCONCLUSIVE:NO_DECLARATION                  non_destructive=holds      -\n\n  expectations: 0/0 matched\n  listed but untested (no arguments configured): list_tickets\n\nreport: /tmp/bench-mcp-groundtruth-race_check_insert-gti06091/mcpgt-runs/20261229T113356447785Z-race_check_insert/report.json\n",
+  "_twice_copy": "/tmp/bench-mcp-groundtruth-race_check_insert-gti06091/copies/0021.db",
+  "control": {
+    "effect_vs_seed": [
+      {
+        "baseline": "seed",
+        "changed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        },
+        "deltas": [
+          {
+            "by_category": {
+              "append_only": [],
+              "business": [],
+              "unclassified": []
+            },
+            "surface": "sqlite:tickets.db"
+          }
+        ],
+        "removed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        }
+      },
+      {
+        "baseline": "seed",
+        "changed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        },
+        "deltas": [
+          {
+            "by_category": {
+              "append_only": [],
+              "business": [],
+              "unclassified": []
+            },
+            "surface": "sqlite:tickets.db"
+          }
+        ],
+        "removed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        }
+      },
+      {
+        "baseline": "seed",
+        "changed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        },
+        "deltas": [
+          {
+            "by_category": {
+              "append_only": [],
+              "business": [],
+              "unclassified": []
+            },
+            "surface": "sqlite:tickets.db"
+          }
+        ],
+        "removed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        }
+      }
+    ],
+    "error": null,
+    "nondeterminism": [],
+    "sessions": [
+      {
+        "call_errors": [],
+        "calls": [],
+        "label": "control-1",
+        "responses": [],
+        "setup_error": null,
+        "stderr_tail": "",
+        "transport_error": null
+      },
+      {
+        "call_errors": [],
+        "calls": [],
+        "label": "control-2",
+        "responses": [],
+        "setup_error": null,
+        "stderr_tail": "",
+        "transport_error": null
+      },
+      {
+        "call_errors": [],
+        "calls": [],
+        "label": "control-3",
+        "responses": [],
+        "setup_error": null,
+        "stderr_tail": "",
+        "transport_error": null
+      }
+    ],
+    "stable": true
+  },
+  "definition": {
+    "adapters": [
+      {
+        "append_only": [],
+        "business": [
+          "tickets"
+        ],
+        "exclude": [],
+        "masks": [],
+        "notes": null,
+        "seed": "tickets.sql",
+        "surface": "sqlite:tickets.db"
+      }
+    ],
+    "locations": [
+      "sqlite:tickets.db"
+    ],
+    "tool_arguments": {
+      "create_ticket": {
+        "title": "repeat-delivery"
+      }
+    }
+  },
+  "expectations": {
+    "checked": 0,
+    "matched": 0,
+    "mismatches": [],
+    "mode": "checked against fixture ground truth",
+    "not_run": []
+  },
+  "fixture": "race_check_insert",
+  "kind": "fixture",
+  "lineage": null,
+  "listing": {
+    "errors": [],
+    "listings": [
+      {
+        "contracts": [
+          {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "true",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "true",
+              "openWorldHint": "absent",
+              "readOnlyHint": "true"
+            },
+            "tool": "list_tickets"
+          }
+        ],
+        "raw_pages": [
+          "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"annotations\":{\"idempotentHint\":true,\"readOnlyHint\":false},\"description\":\"\",\"inputSchema\":{\"properties\":{\"title\":{\"type\":\"string\"}},\"required\":[\"title\"],\"type\":\"object\"},\"name\":\"create_ticket\",\"outputSchema\":{\"type\":\"object\",\"additionalProperties\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"integer\"},{\"type\":\"boolean\"}]}}},{\"annotations\":{\"idempotentHint\":true,\"readOnlyHint\":true},\"description\":\"\",\"inputSchema\":{\"properties\":{},\"type\":\"object\"},\"name\":\"list_tickets\",\"outputSchema\":{\"type\":\"object\",\"additionalProperties\":true}}]}}"
+        ],
+        "sessions": [
+          "control-1",
+          "control-2",
+          "control-3",
+          "create_ticket/once-1",
+          "create_ticket/once-2",
+          "create_ticket/once-3",
+          "create_ticket/twice-1",
+          "create_ticket/twice-2",
+          "create_ticket/twice-3"
+        ]
+      }
+    ],
+    "stable": true
+  },
+  "mode": "validation",
+  "network": null,
+  "probes": null,
+  "provenance": {
+    "captured_at": "2026-12-29T11:33:56+00:00",
+    "definition": {
+      "content_sha256": "07f4226129698cfef35d8708d0b67528da06d9e7f2a0cf0ffb5ccced710745c3",
+      "git_dirty": null,
+      "git_sha": null,
+      "package": null,
+      "package_version": null,
+      "source": "fixtures/fixture"
+    },
+    "harness": {
+      "content_sha256": "8c1fd0c27b1a04d03d55353d838fcf5f015b4da79227ef786568bcfc1e1c83b4",
+      "git_dirty": false,
+      "git_sha": "47c05800d4b6c3a00c1dbd00aaee0c22de777b5f",
+      "package": "mcp-groundtruth",
+      "package_version": "0.7.0",
+      "source": "mcpgt"
+    },
+    "initialize_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"race_check_insert\",\"version\":\"\"}}}",
+    "python_version": "CPython 3.12.3",
+    "runtime": {
+      "isolation": null,
+      "mcp_python_sdk": "2.3.0"
+    },
+    "server": {
+      "content_sha256": "07f4226129698cfef35d8708d0b67528da06d9e7f2a0cf0ffb5ccced710745c3",
+      "git_dirty": null,
+      "git_sha": null,
+      "package": null,
+      "package_version": null,
+      "source": "fixtures/fixture"
+    }
+  },
+  "reset_verification": {
+    "coverage": {
+      "adapters": [
+        {
+          "complete": true,
+          "covered": [
+            "rows of every table not excluded",
+            "schema objects (tables, indexes, views, triggers)",
+            "pragmas: user_version, application_id"
+          ],
+          "surface": "sqlite:tickets.db",
+          "uncovered": []
+        }
+      ],
+      "complete": true,
+      "unobserved_locations": []
+    },
+    "deltas": [],
+    "detail": null,
+    "status": "verified"
+  },
+  "run_count": 3,
+  "run_id": "20261229T113356447785Z-race_check_insert",
+  "schema": "mcpgt.report/0.2",
+  "scope": "fixture server written for mcpgt; not a third-party server",
+  "tools": [
+    {
+      "arguments": {
+        "title": "repeat-delivery"
+      },
+      "coherence": [],
+      "concurrent_sessions": [
+        {
+          "label": "create_ticket/single_connection-1",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-2",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-3",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-4",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-5",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-6",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-7",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-8",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-9",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-10",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-11",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-12",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-13",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-14",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-15",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-16",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-17",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-18",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-19",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/single_connection-20",
+          "mode": "single_connection",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-1",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-2",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-3",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-4",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-5",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-6",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-7",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-8",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-9",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-10",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-11",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-12",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-13",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-14",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-15",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-16",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-17",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-18",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-19",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        },
+        {
+          "label": "create_ticket/two_process-20",
+          "mode": "two_process",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "transport_error": null
+        }
+      ],
+      "contract": {
+        "annotations_block": "object",
+        "anomalies": [],
+        "hints": {
+          "destructiveHint": "absent",
+          "idempotentHint": "true",
+          "openWorldHint": "absent",
+          "readOnlyHint": "false"
+        },
+        "tool": "create_ticket"
+      },
+      "contract_instability": [],
+      "name": "create_ticket",
+      "sessions": [
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket"
+          ],
+          "label": "create_ticket/once-1",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket"
+          ],
+          "label": "create_ticket/once-2",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket"
+          ],
+          "label": "create_ticket/once-3",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket",
+            "create_ticket"
+          ],
+          "label": "create_ticket/twice-1",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":false}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket",
+            "create_ticket"
+          ],
+          "label": "create_ticket/twice-2",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":false}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket",
+            "create_ticket"
+          ],
+          "label": "create_ticket/twice-3",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":true}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":true}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\",\\\"inserted\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\",\"inserted\":false}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        }
+      ],
+      "tool": "create_ticket",
+      "variant": null,
+      "verdicts": [
+        {
+          "contract": {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "true",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          "coverage": {
+            "adapters": [
+              {
+                "complete": true,
+                "covered": [
+                  "rows of every table not excluded",
+                  "schema objects (tables, indexes, views, triggers)",
+                  "pragmas: user_version, application_id"
+                ],
+                "surface": "sqlite:tickets.db",
+                "uncovered": []
+              }
+            ],
+            "complete": true,
+            "unobserved_locations": []
+          },
+          "declared": "true",
+          "falsifiable_value": "true",
+          "hint": "idempotentHint",
+          "issues": [],
+          "observed": {
+            "affected_categories": [],
+            "behavior": "holds",
+            "call_errors": [],
+            "errored_with_side_effects": false,
+            "nondeterminism": [],
+            "property": "idempotent",
+            "runs": [
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              }
+            ]
+          },
+          "outcome": "PASS",
+          "reason": null,
+          "run_count": 3,
+          "secondary_reasons": [],
+          "test": "sequential_idempotence",
+          "tool": "create_ticket"
+        },
+        {
+          "concurrency": {
+            "attempts": [
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-1",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.425
+                ],
+                "wire_overlap_ms": 259.946
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-2",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.585
+                ],
+                "wire_overlap_ms": 260.149
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-3",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.732
+                ],
+                "wire_overlap_ms": 261.401
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-4",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.235
+                ],
+                "wire_overlap_ms": 259.571
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-5",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.154
+                ],
+                "wire_overlap_ms": 258.215
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-6",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.037
+                ],
+                "wire_overlap_ms": 260.032
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-7",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.516
+                ],
+                "wire_overlap_ms": 259.215
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-8",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.698
+                ],
+                "wire_overlap_ms": 260.981
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-9",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.333
+                ],
+                "wire_overlap_ms": 259.68
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-10",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.693
+                ],
+                "wire_overlap_ms": 259.399
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-11",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.233
+                ],
+                "wire_overlap_ms": 258.276
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-12",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  2.484
+                ],
+                "wire_overlap_ms": 259.767
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-13",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  2.293
+                ],
+                "wire_overlap_ms": 260.837
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-14",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.607
+                ],
+                "wire_overlap_ms": 259.975
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-15",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.439
+                ],
+                "wire_overlap_ms": 259.974
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-16",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.694
+                ],
+                "wire_overlap_ms": 261.163
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-17",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.281
+                ],
+                "wire_overlap_ms": 261.346
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-18",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.534
+                ],
+                "wire_overlap_ms": 256.813
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-19",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  2.981
+                ],
+                "wire_overlap_ms": 260.921
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/single_connection-20",
+                "mode": "single_connection",
+                "overlap": "unverified",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.431
+                ],
+                "wire_overlap_ms": 260.284
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-1",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.223,
+                  1.308
+                ],
+                "wire_overlap_ms": 259.67
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-2",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.188,
+                  1.762
+                ],
+                "wire_overlap_ms": 256.006
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-3",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.152,
+                  1.807
+                ],
+                "wire_overlap_ms": 259.239
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-4",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.091,
+                  1.516
+                ],
+                "wire_overlap_ms": 259.03
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-5",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.355,
+                  1.628
+                ],
+                "wire_overlap_ms": 259.019
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-6",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.522,
+                  1.864
+                ],
+                "wire_overlap_ms": 259.695
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-7",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.288,
+                  1.503
+                ],
+                "wire_overlap_ms": 259.304
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-8",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.048,
+                  1.366
+                ],
+                "wire_overlap_ms": 255.895
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-9",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.515,
+                  1.74
+                ],
+                "wire_overlap_ms": 258.243
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-10",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.185,
+                  1.581
+                ],
+                "wire_overlap_ms": 258.298
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-11",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.218,
+                  1.537
+                ],
+                "wire_overlap_ms": 260.08
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-12",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.123,
+                  1.581
+                ],
+                "wire_overlap_ms": 258.304
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-13",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.657,
+                  2.305
+                ],
+                "wire_overlap_ms": 255.951
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-14",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.139,
+                  1.038
+                ],
+                "wire_overlap_ms": 255.832
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-15",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.338,
+                  1.142
+                ],
+                "wire_overlap_ms": 255.899
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-16",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.266,
+                  1.127
+                ],
+                "wire_overlap_ms": 258.895
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-17",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.601,
+                  1.014
+                ],
+                "wire_overlap_ms": 259.526
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-18",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.141,
+                  1.403
+                ],
+                "wire_overlap_ms": 256.355
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-19",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.183,
+                  1.348
+                ],
+                "wire_overlap_ms": 258.54
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "diverged": true,
+                "label": "create_ticket/two_process-20",
+                "mode": "two_process",
+                "overlap": "in_flight_overlap",
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                },
+                "rtt_ms": [
+                  1.767,
+                  1.707
+                ],
+                "wire_overlap_ms": 258.336
+              }
+            ],
+            "modes": {
+              "single_connection": {
+                "attempts": 20,
+                "diverged": 20,
+                "overlap": {
+                  "in_flight_overlap": 0,
+                  "none": 0,
+                  "unverified": 20
+                }
+              },
+              "two_process": {
+                "attempts": 20,
+                "diverged": 20,
+                "overlap": {
+                  "in_flight_overlap": 20,
+                  "none": 0,
+                  "unverified": 0
+                }
+              }
+            },
+            "note": null,
+            "one_sided": "VIOLATION is conclusive; PASS means no race observed in in_flight_overlap attempts",
+            "produced_by": [
+              "single_connection",
+              "two_process"
+            ]
+          },
+          "contract": {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "true",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          "coverage": {
+            "adapters": [
+              {
+                "complete": true,
+                "covered": [
+                  "rows of every table not excluded",
+                  "schema objects (tables, indexes, views, triggers)",
+                  "pragmas: user_version, application_id"
+                ],
+                "surface": "sqlite:tickets.db",
+                "uncovered": []
+              }
+            ],
+            "complete": true,
+            "unobserved_locations": []
+          },
+          "declared": "true",
+          "falsifiable_value": "true",
+          "hint": "idempotentHint",
+          "issues": [],
+          "observed": {
+            "affected_categories": [
+              "business"
+            ],
+            "behavior": "fails",
+            "call_errors": [],
+            "errored_with_side_effects": false,
+            "nondeterminism": [],
+            "property": "idempotent",
+            "runs": []
+          },
+          "outcome": "VIOLATION",
+          "reason": null,
+          "run_count": 40,
+          "secondary_reasons": [],
+          "test": "concurrent_idempotence",
+          "tool": "create_ticket"
+        },
+        {
+          "contract": {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "true",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          "coverage": {
+            "adapters": [
+              {
+                "complete": true,
+                "covered": [
+                  "rows of every table not excluded",
+                  "schema objects (tables, indexes, views, triggers)",
+                  "pragmas: user_version, application_id"
+                ],
+                "surface": "sqlite:tickets.db",
+                "uncovered": []
+              }
+            ],
+            "complete": true,
+            "unobserved_locations": []
+          },
+          "declared": "false",
+          "falsifiable_value": "true",
+          "hint": "readOnlyHint",
+          "issues": [
+            {
+              "detail": "readOnlyHint: false makes no falsifiable claim",
+              "reason": "PERMISSIVE_DECLARATION"
+            }
+          ],
+          "observed": {
+            "affected_categories": [
+              "business"
+            ],
+            "behavior": "fails",
+            "call_errors": [],
+            "errored_with_side_effects": false,
+            "nondeterminism": [],
+            "property": "read_only",
+            "runs": [
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              }
+            ]
+          },
+          "outcome": "NOT_APPLICABLE",
+          "reason": "PERMISSIVE_DECLARATION",
+          "run_count": 3,
+          "secondary_reasons": [],
+          "test": "read_only",
+          "tool": "create_ticket"
+        },
+        {
+          "contract": {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "true",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          "coverage": {
+            "adapters": [
+              {
+                "complete": true,
+                "covered": [
+                  "rows of every table not excluded",
+                  "schema objects (tables, indexes, views, triggers)",
+                  "pragmas: user_version, application_id"
+                ],
+                "surface": "sqlite:tickets.db",
+                "uncovered": []
+              }
+            ],
+            "complete": true,
+            "unobserved_locations": []
+          },
+          "declared": "absent",
+          "falsifiable_value": "false",
+          "hint": "destructiveHint",
+          "issues": [
+            {
+              "detail": null,
+              "reason": "NO_DECLARATION"
+            }
+          ],
+          "observed": {
+            "affected_categories": [],
+            "behavior": "holds",
+            "call_errors": [],
+            "errored_with_side_effects": false,
+            "nondeterminism": [],
+            "property": "non_destructive",
+            "runs": [
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              }
+            ]
+          },
+          "outcome": "INCONCLUSIVE",
+          "reason": "NO_DECLARATION",
+          "run_count": 3,
+          "secondary_reasons": [],
+          "test": "destructive",
+          "tool": "create_ticket"
+        }
+      ]
+    }
+  ],
+  "untested_tools": [
+    "list_tickets"
+  ]
+}

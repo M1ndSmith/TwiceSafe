@@ -1,0 +1,41 @@
+{
+  "_config": "/tmp/cov-overlap-oncecall-race_check_insert-tsc2rvoc/oncecall.toml",
+  "_exit_code": 0,
+  "_server_stderr": "INFO:     Started server process [479207]\nINFO:     Waiting for application startup.\nStreamableHTTP session manager started\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:48697 (Press CTRL+C to quit)\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nStreamableHTTP session manager shutting down\nINFO:     Application shutdown complete.\nINFO:     Finished server process [479207]\n",
+  "_stderr": "",
+  "_url": "http://127.0.0.1:48697/mcp",
+  "command": "oncecall check --url http://127.0.0.1:48697/mcp --config oncecall.toml --fault late_commit",
+  "date": "2026-12-29",
+  "no_evidence": [],
+  "oncecall": "0.1.0",
+  "repeats": 0,
+  "reports": [
+    {
+      "arguments": {
+        "title": "repeat-delivery-{tag}"
+      },
+      "case": "create_ticket",
+      "fault_rounds": {
+        "late_commit": "safe"
+      },
+      "hint_false": false,
+      "hints": {
+        "destructiveHint": null,
+        "idempotentHint": true,
+        "readOnlyHint": false
+      },
+      "keyless_retry": "safe",
+      "notes": [
+        "late_commit: the client saw raised MCPError, then called again"
+      ],
+      "optional": false,
+      "same_key_retry": "not_applicable",
+      "tool": "create_ticket"
+    }
+  ],
+  "result": "pass",
+  "rounds": 3,
+  "schema_version": "1",
+  "target": "http://127.0.0.1:48697/mcp",
+  "tools": 1
+}

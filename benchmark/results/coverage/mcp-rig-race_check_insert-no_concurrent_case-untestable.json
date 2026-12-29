@@ -1,0 +1,4 @@
+{
+  "reason": "mcp-rig has no concurrent two-call case",
+  "untestable": true
+}

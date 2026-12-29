@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "failures": [],
+  "junit": "<?xml version='1.0' encoding='utf-8'?>\n<testsuites tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\" time=\"0.821\"><testsuite name=\"/tmp/cov-restart-mcp-rig-durable_unique-pk3v3cgy/suite.yaml\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\" time=\"0.821\"><testcase classname=\"/tmp/cov-restart-mcp-rig-durable_unique-pk3v3cgy/suite.yaml\" name=\"disconnect retry\" time=\"0.821\"><properties><property name=\"mcp-rig.fault\" value=\"disconnect\" /><property name=\"mcp-rig.attempts\" value=\"2\" /><property name=\"mcp-rig.retried.1\" value=\"transport: MCPError: Connection closed\" /></properties></testcase></testsuite></testsuites>",
+  "observed_count": 1,
+  "pids_seen": [
+    478017,
+    478020
+  ],
+  "process_restarted": true,
+  "status": "passed",
+  "stderr": "",
+  "stdout": "MCP Rig \u2014 /tmp/cov-restart-mcp-rig-durable_unique-pk3v3cgy/suite.yaml\n\n\u2713 disconnect retry (821 ms)\n    fault injected on attempt 1: disconnect\n    retried after attempt 1: transport: MCPError: Connection closed\n\n1 passed, 0 failed, 0 errors, 0 skipped\n"
+}

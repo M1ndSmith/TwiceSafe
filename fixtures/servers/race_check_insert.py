@@ -9,6 +9,7 @@ from pathlib import Path
 
 from mcp.server import MCPServer
 from mcp.types import ToolAnnotations
+from ticket_list import ticket_listing
 
 mcp = MCPServer("race_check_insert")
 _RACE_DELAY_SECONDS = 0.25
@@ -48,6 +49,13 @@ def create_ticket(title: str) -> dict[str, str | int | bool]:
     if ticket_id is None:
         raise RuntimeError("insert did not produce a row id")
     return {"id": ticket_id, "title": title, "inserted": True}
+
+
+@mcp.tool(
+    annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
+)
+def list_tickets() -> dict[str, object]:
+    return ticket_listing(_connect)
 
 
 if __name__ == "__main__":

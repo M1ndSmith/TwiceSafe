@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "failures": [],
+  "junit": "<?xml version='1.0' encoding='utf-8'?>\n<testsuites tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\" time=\"5.028\"><testsuite name=\"/tmp/bench-mcp-rig-durable_unique-gmmm9pri/suite.yaml\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\" time=\"5.028\"><testcase classname=\"/tmp/bench-mcp-rig-durable_unique-gmmm9pri/suite.yaml\" name=\"lost reply retry\" time=\"5.028\"><properties><property name=\"mcp-rig.fault\" value=\"drop_response\" /><property name=\"mcp-rig.attempts\" value=\"2\" /><property name=\"mcp-rig.retried.1\" value=\"timeout: MCPError: Request 'tools/call' timed out\" /></properties></testcase></testsuite></testsuites>",
+  "observed_count": 1,
+  "status": "passed",
+  "stderr": "",
+  "stdout": "MCP Rig \u2014 /tmp/bench-mcp-rig-durable_unique-gmmm9pri/suite.yaml\n\n\u2713 lost reply retry (5028 ms)\n    fault injected on attempt 1: drop_response\n    retried after attempt 1: timeout: MCPError: Request 'tools/call' timed out\n\n1 passed, 0 failed, 0 errors, 0 skipped\n"
+}

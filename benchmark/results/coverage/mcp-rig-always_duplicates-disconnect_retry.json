@@ -1,0 +1,16 @@
+{
+  "exit_code": 1,
+  "failures": [
+    "verify[0] list_tickets: json_path count: expected 1, got 2\nverify[0] list_tickets: json_path count: expected 1, got 2"
+  ],
+  "junit": "<?xml version='1.0' encoding='utf-8'?>\n<testsuites tests=\"1\" failures=\"1\" errors=\"0\" skipped=\"0\" time=\"0.855\"><testsuite name=\"/tmp/cov-restart-mcp-rig-always_duplicates-abbo3q1c/suite.yaml\" tests=\"1\" failures=\"1\" errors=\"0\" skipped=\"0\" time=\"0.855\"><testcase classname=\"/tmp/cov-restart-mcp-rig-always_duplicates-abbo3q1c/suite.yaml\" name=\"disconnect retry\" time=\"0.855\"><properties><property name=\"mcp-rig.fault\" value=\"disconnect\" /><property name=\"mcp-rig.attempts\" value=\"2\" /><property name=\"mcp-rig.retried.1\" value=\"transport: MCPError: Connection closed\" /></properties><failure message=\"verify[0] list_tickets: json_path count: expected 1, got 2\">verify[0] list_tickets: json_path count: expected 1, got 2</failure></testcase></testsuite></testsuites>",
+  "observed_count": 2,
+  "pids_seen": [
+    477878,
+    477993
+  ],
+  "process_restarted": true,
+  "status": "failed",
+  "stderr": "",
+  "stdout": "MCP Rig \u2014 /tmp/cov-restart-mcp-rig-always_duplicates-abbo3q1c/suite.yaml\n\n\u2717 disconnect retry (855 ms)\n    verify[0] list_tickets: json_path count: expected 1, got 2\n    fault injected on attempt 1: disconnect\n    retried after attempt 1: transport: MCPError: Connection closed\n\n0 passed, 1 failed, 0 errors, 0 skipped\n"
+}

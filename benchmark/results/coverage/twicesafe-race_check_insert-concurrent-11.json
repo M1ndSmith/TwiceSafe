@@ -1,0 +1,32 @@
+{
+  "adapter": "/home/m1ndsmith/Desktop/twicesafe/adapters/race_check_insert.py",
+  "db_path": "/tmp/cov-overlap-twicesafe-race_check_insert-concurrent-4bj60umd/tickets.db",
+  "scenarios": {
+    "concurrent": {
+      "trials": [
+        {
+          "claim_violation": true,
+          "effects": [
+            {
+              "data": {
+                "id": 1,
+                "title": "repeat-delivery"
+              },
+              "key": "1:repeat-delivery"
+            },
+            {
+              "data": {
+                "id": 2,
+                "title": "repeat-delivery"
+              },
+              "key": "2:repeat-delivery"
+            }
+          ],
+          "overlap_achieved": true,
+          "verdict": "DUPLICATED"
+        }
+      ]
+    }
+  },
+  "schema_version": 1
+}

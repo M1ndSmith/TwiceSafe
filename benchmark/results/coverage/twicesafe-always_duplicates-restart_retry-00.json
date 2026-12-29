@@ -1,0 +1,32 @@
+{
+  "adapter": "/home/m1ndsmith/Desktop/twicesafe/adapters/always_duplicates.py",
+  "db_path": "/tmp/cov-restart-twicesafe-always_duplicates-restart_retry-0h0l3_79/tickets.db",
+  "scenarios": {
+    "restart_retry": {
+      "trials": [
+        {
+          "claim_violation": false,
+          "effects": [
+            {
+              "data": {
+                "id": 1,
+                "title": "repeat-delivery"
+              },
+              "key": "1:repeat-delivery"
+            },
+            {
+              "data": {
+                "id": 2,
+                "title": "repeat-delivery"
+              },
+              "key": "2:repeat-delivery"
+            }
+          ],
+          "overlap_achieved": null,
+          "verdict": "DUPLICATED"
+        }
+      ]
+    }
+  },
+  "schema_version": 1
+}

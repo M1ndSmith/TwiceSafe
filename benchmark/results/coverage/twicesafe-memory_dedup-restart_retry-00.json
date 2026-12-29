@@ -1,0 +1,32 @@
+{
+  "adapter": "/home/m1ndsmith/Desktop/twicesafe/adapters/memory_dedup.py",
+  "db_path": "/tmp/cov-restart-twicesafe-memory_dedup-restart_retry-vyw1sc2q/tickets.db",
+  "scenarios": {
+    "restart_retry": {
+      "trials": [
+        {
+          "claim_violation": true,
+          "effects": [
+            {
+              "data": {
+                "id": 1,
+                "title": "repeat-delivery"
+              },
+              "key": "1:repeat-delivery"
+            },
+            {
+              "data": {
+                "id": 2,
+                "title": "repeat-delivery"
+              },
+              "key": "2:repeat-delivery"
+            }
+          ],
+          "overlap_achieved": null,
+          "verdict": "DUPLICATED"
+        }
+      ]
+    }
+  },
+  "schema_version": 1
+}

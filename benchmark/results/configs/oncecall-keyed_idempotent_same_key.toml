@@ -1,0 +1,6 @@
+[[tool]]
+name = "create_ticket"
+arguments = { title = "repeat-delivery-{tag}", idempotency_key = "same-key" }
+key_argument = "idempotency_key"
+[tool.probe]
+command = '''/home/m1ndsmith/Desktop/twicesafe/.venv/bin/python /home/m1ndsmith/Desktop/twicesafe/benchmark/count_probe.py /tmp/bench-oncecall-keyed_idempotent_same_key-702ttzgf/tickets.db repeat-delivery-{tag}'''

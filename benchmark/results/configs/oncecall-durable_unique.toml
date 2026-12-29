@@ -1,0 +1,5 @@
+[[tool]]
+name = "create_ticket"
+arguments = { title = "repeat-delivery-{tag}" }
+[tool.probe]
+command = '''/home/m1ndsmith/Desktop/twicesafe/.venv/bin/python /home/m1ndsmith/Desktop/twicesafe/benchmark/count_probe.py /tmp/bench-oncecall-durable_unique-b1zzz24d/tickets.db repeat-delivery-{tag}'''

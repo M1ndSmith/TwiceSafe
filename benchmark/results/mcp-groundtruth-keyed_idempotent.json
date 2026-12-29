@@ -1,0 +1,1088 @@
+{
+  "_copied_db": "/tmp/bench-mcp-groundtruth-keyed_idempotent-5913wkh7/tickets.db",
+  "_copy_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    2
+  ],
+  "_exit_code": 0,
+  "_stderr": "",
+  "_stdout": "keyed_idempotent  run 20261229T113405091337Z-keyed_idempotent  (3 runs)\n  scope: fixture server written for mcpgt; not a third-party server\n  reset: verified\n  coverage: complete\n  control sessions: stable\n\n  tool                 test                     declared   verdict                                      observed                   expected\n  -----------------------------------------------------------------------------------------------------------------------------------------\n  create_ticket        sequential_idempotence   false      NOT_APPLICABLE:PERMISSIVE_DECLARATION        idempotent=fails           -\n  create_ticket        concurrent_idempotence   false      NOT_APPLICABLE:PERMISSIVE_DECLARATION        idempotent=unobserved      -\n  create_ticket        read_only                false      NOT_APPLICABLE:PERMISSIVE_DECLARATION        read_only=fails            -\n  create_ticket        destructive              absent     INCONCLUSIVE:NO_DECLARATION                  non_destructive=holds      -\n\n  expectations: 0/0 matched\n  listed but untested (no arguments configured): list_tickets\n\nreport: /tmp/bench-mcp-groundtruth-keyed_idempotent-5913wkh7/mcpgt-runs/20261229T113405091337Z-keyed_idempotent/report.json\n",
+  "_twice_copy": "/tmp/bench-mcp-groundtruth-keyed_idempotent-5913wkh7/copies/0026.db",
+  "control": {
+    "effect_vs_seed": [
+      {
+        "baseline": "seed",
+        "changed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        },
+        "deltas": [
+          {
+            "by_category": {
+              "append_only": [],
+              "business": [],
+              "unclassified": []
+            },
+            "surface": "sqlite:tickets.db"
+          }
+        ],
+        "removed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        }
+      },
+      {
+        "baseline": "seed",
+        "changed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        },
+        "deltas": [
+          {
+            "by_category": {
+              "append_only": [],
+              "business": [],
+              "unclassified": []
+            },
+            "surface": "sqlite:tickets.db"
+          }
+        ],
+        "removed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        }
+      },
+      {
+        "baseline": "seed",
+        "changed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        },
+        "deltas": [
+          {
+            "by_category": {
+              "append_only": [],
+              "business": [],
+              "unclassified": []
+            },
+            "surface": "sqlite:tickets.db"
+          }
+        ],
+        "removed": {
+          "append_only": false,
+          "business": false,
+          "unclassified": false
+        }
+      }
+    ],
+    "error": null,
+    "nondeterminism": [],
+    "sessions": [
+      {
+        "call_errors": [],
+        "calls": [],
+        "label": "control-1",
+        "responses": [],
+        "setup_error": null,
+        "stderr_tail": "",
+        "transport_error": null
+      },
+      {
+        "call_errors": [],
+        "calls": [],
+        "label": "control-2",
+        "responses": [],
+        "setup_error": null,
+        "stderr_tail": "",
+        "transport_error": null
+      },
+      {
+        "call_errors": [],
+        "calls": [],
+        "label": "control-3",
+        "responses": [],
+        "setup_error": null,
+        "stderr_tail": "",
+        "transport_error": null
+      }
+    ],
+    "stable": true
+  },
+  "definition": {
+    "adapters": [
+      {
+        "append_only": [],
+        "business": [
+          "tickets"
+        ],
+        "exclude": [],
+        "masks": [
+          {
+            "column": "created_at",
+            "kind": "timestamp",
+            "region": "records"
+          }
+        ],
+        "notes": null,
+        "seed": "tickets_keyed.sql",
+        "surface": "sqlite:tickets.db"
+      }
+    ],
+    "locations": [
+      "sqlite:tickets.db"
+    ],
+    "tool_arguments": {
+      "create_ticket": {
+        "title": "repeat-delivery"
+      }
+    }
+  },
+  "expectations": {
+    "checked": 0,
+    "matched": 0,
+    "mismatches": [],
+    "mode": "checked against fixture ground truth",
+    "not_run": []
+  },
+  "fixture": "keyed_idempotent",
+  "kind": "fixture",
+  "lineage": null,
+  "listing": {
+    "errors": [],
+    "listings": [
+      {
+        "contracts": [
+          {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "false",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "true",
+              "openWorldHint": "absent",
+              "readOnlyHint": "true"
+            },
+            "tool": "list_tickets"
+          }
+        ],
+        "raw_pages": [
+          "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"annotations\":{\"idempotentHint\":false,\"readOnlyHint\":false},\"description\":\"\",\"inputSchema\":{\"properties\":{\"title\":{\"type\":\"string\"},\"idempotency_key\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null}},\"required\":[\"title\"],\"type\":\"object\"},\"name\":\"create_ticket\",\"outputSchema\":{\"type\":\"object\",\"additionalProperties\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"integer\"}]}}},{\"annotations\":{\"idempotentHint\":true,\"readOnlyHint\":true},\"description\":\"\",\"inputSchema\":{\"properties\":{},\"type\":\"object\"},\"name\":\"list_tickets\",\"outputSchema\":{\"type\":\"object\",\"additionalProperties\":true}}]}}"
+        ],
+        "sessions": [
+          "control-1",
+          "control-2",
+          "control-3",
+          "create_ticket/once-1",
+          "create_ticket/once-2",
+          "create_ticket/once-3",
+          "create_ticket/twice-1",
+          "create_ticket/twice-2",
+          "create_ticket/twice-3"
+        ]
+      }
+    ],
+    "stable": true
+  },
+  "mode": "validation",
+  "network": null,
+  "probes": null,
+  "provenance": {
+    "captured_at": "2026-12-29T11:34:05+00:00",
+    "definition": {
+      "content_sha256": "587917f845dbabd39a416e2f481cf7b9f9e4c9047a09122f1419773231e96ed0",
+      "git_dirty": null,
+      "git_sha": null,
+      "package": null,
+      "package_version": null,
+      "source": "fixtures/fixture"
+    },
+    "harness": {
+      "content_sha256": "8c1fd0c27b1a04d03d55353d838fcf5f015b4da79227ef786568bcfc1e1c83b4",
+      "git_dirty": false,
+      "git_sha": "47c05800d4b6c3a00c1dbd00aaee0c22de777b5f",
+      "package": "mcp-groundtruth",
+      "package_version": "0.7.0",
+      "source": "mcpgt"
+    },
+    "initialize_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"keyed_idempotent\",\"version\":\"\"}}}",
+    "python_version": "CPython 3.12.3",
+    "runtime": {
+      "isolation": null,
+      "mcp_python_sdk": "2.3.0"
+    },
+    "server": {
+      "content_sha256": "587917f845dbabd39a416e2f481cf7b9f9e4c9047a09122f1419773231e96ed0",
+      "git_dirty": null,
+      "git_sha": null,
+      "package": null,
+      "package_version": null,
+      "source": "fixtures/fixture"
+    }
+  },
+  "reset_verification": {
+    "coverage": {
+      "adapters": [
+        {
+          "complete": true,
+          "covered": [
+            "rows of every table not excluded",
+            "schema objects (tables, indexes, views, triggers)",
+            "pragmas: user_version, application_id"
+          ],
+          "surface": "sqlite:tickets.db",
+          "uncovered": []
+        }
+      ],
+      "complete": true,
+      "unobserved_locations": []
+    },
+    "deltas": [],
+    "detail": null,
+    "status": "verified"
+  },
+  "run_count": 3,
+  "run_id": "20261229T113405091337Z-keyed_idempotent",
+  "schema": "mcpgt.report/0.2",
+  "scope": "fixture server written for mcpgt; not a third-party server",
+  "tools": [
+    {
+      "arguments": {
+        "title": "repeat-delivery"
+      },
+      "coherence": [],
+      "concurrent_sessions": [],
+      "contract": {
+        "annotations_block": "object",
+        "anomalies": [],
+        "hints": {
+          "destructiveHint": "absent",
+          "idempotentHint": "false",
+          "openWorldHint": "absent",
+          "readOnlyHint": "false"
+        },
+        "tool": "create_ticket"
+      },
+      "contract_instability": [],
+      "name": "create_ticket",
+      "sessions": [
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket"
+          ],
+          "label": "create_ticket/once-1",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\"}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket"
+          ],
+          "label": "create_ticket/once-2",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\"}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket"
+          ],
+          "label": "create_ticket/once-3",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\"}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket",
+            "create_ticket"
+          ],
+          "label": "create_ticket/twice-1",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\"}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\"}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket",
+            "create_ticket"
+          ],
+          "label": "create_ticket/twice-2",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\"}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\"}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        },
+        {
+          "call_errors": [],
+          "calls": [
+            "create_ticket",
+            "create_ticket"
+          ],
+          "label": "create_ticket/twice-3",
+          "responses": [
+            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":1,\\\"title\\\":\\\"repeat-delivery\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":1,\"title\":\"repeat-delivery\"}}}",
+            "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"text\":\"{\\\"id\\\":2,\\\"title\\\":\\\"repeat-delivery\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"id\":2,\"title\":\"repeat-delivery\"}}}"
+          ],
+          "setup_error": null,
+          "stderr_tail": "",
+          "transport_error": null
+        }
+      ],
+      "tool": "create_ticket",
+      "variant": null,
+      "verdicts": [
+        {
+          "contract": {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "false",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          "coverage": {
+            "adapters": [
+              {
+                "complete": true,
+                "covered": [
+                  "rows of every table not excluded",
+                  "schema objects (tables, indexes, views, triggers)",
+                  "pragmas: user_version, application_id"
+                ],
+                "surface": "sqlite:tickets.db",
+                "uncovered": []
+              }
+            ],
+            "complete": true,
+            "unobserved_locations": []
+          },
+          "declared": "false",
+          "falsifiable_value": "true",
+          "hint": "idempotentHint",
+          "issues": [
+            {
+              "detail": "idempotentHint: false makes no falsifiable claim",
+              "reason": "PERMISSIVE_DECLARATION"
+            }
+          ],
+          "observed": {
+            "affected_categories": [
+              "business"
+            ],
+            "behavior": "fails",
+            "call_errors": [],
+            "errored_with_side_effects": false,
+            "nondeterminism": [],
+            "property": "idempotent",
+            "runs": [
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "once",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                2
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              }
+            ]
+          },
+          "outcome": "NOT_APPLICABLE",
+          "reason": "PERMISSIVE_DECLARATION",
+          "run_count": 3,
+          "secondary_reasons": [],
+          "test": "sequential_idempotence",
+          "tool": "create_ticket"
+        },
+        {
+          "concurrency": {
+            "attempts": [],
+            "modes": {
+              "single_connection": {
+                "attempts": 0,
+                "diverged": 0,
+                "overlap": {
+                  "in_flight_overlap": 0,
+                  "none": 0,
+                  "unverified": 0
+                }
+              },
+              "two_process": {
+                "attempts": 0,
+                "diverged": 0,
+                "overlap": {
+                  "in_flight_overlap": 0,
+                  "none": 0,
+                  "unverified": 0
+                }
+              }
+            },
+            "note": "attempts not run: no falsifiable idempotence claim",
+            "one_sided": "VIOLATION is conclusive; PASS means no race observed in in_flight_overlap attempts",
+            "produced_by": []
+          },
+          "contract": {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "false",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          "coverage": {
+            "adapters": [
+              {
+                "complete": true,
+                "covered": [
+                  "rows of every table not excluded",
+                  "schema objects (tables, indexes, views, triggers)",
+                  "pragmas: user_version, application_id"
+                ],
+                "surface": "sqlite:tickets.db",
+                "uncovered": []
+              }
+            ],
+            "complete": true,
+            "unobserved_locations": []
+          },
+          "declared": "false",
+          "falsifiable_value": "true",
+          "hint": "idempotentHint",
+          "issues": [
+            {
+              "detail": "idempotentHint: false makes no falsifiable claim",
+              "reason": "PERMISSIVE_DECLARATION"
+            }
+          ],
+          "observed": {
+            "affected_categories": [],
+            "behavior": "unobserved",
+            "call_errors": [],
+            "errored_with_side_effects": false,
+            "nondeterminism": [],
+            "property": "idempotent",
+            "runs": []
+          },
+          "outcome": "NOT_APPLICABLE",
+          "reason": "PERMISSIVE_DECLARATION",
+          "run_count": 0,
+          "secondary_reasons": [],
+          "test": "concurrent_idempotence",
+          "tool": "create_ticket"
+        },
+        {
+          "contract": {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "false",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          "coverage": {
+            "adapters": [
+              {
+                "complete": true,
+                "covered": [
+                  "rows of every table not excluded",
+                  "schema objects (tables, indexes, views, triggers)",
+                  "pragmas: user_version, application_id"
+                ],
+                "surface": "sqlite:tickets.db",
+                "uncovered": []
+              }
+            ],
+            "complete": true,
+            "unobserved_locations": []
+          },
+          "declared": "false",
+          "falsifiable_value": "true",
+          "hint": "readOnlyHint",
+          "issues": [
+            {
+              "detail": "readOnlyHint: false makes no falsifiable claim",
+              "reason": "PERMISSIVE_DECLARATION"
+            }
+          ],
+          "observed": {
+            "affected_categories": [
+              "business"
+            ],
+            "behavior": "fails",
+            "call_errors": [],
+            "errored_with_side_effects": false,
+            "nondeterminism": [],
+            "property": "read_only",
+            "runs": [
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              }
+            ]
+          },
+          "outcome": "NOT_APPLICABLE",
+          "reason": "PERMISSIVE_DECLARATION",
+          "run_count": 3,
+          "secondary_reasons": [],
+          "test": "read_only",
+          "tool": "create_ticket"
+        },
+        {
+          "contract": {
+            "annotations_block": "object",
+            "anomalies": [],
+            "hints": {
+              "destructiveHint": "absent",
+              "idempotentHint": "false",
+              "openWorldHint": "absent",
+              "readOnlyHint": "false"
+            },
+            "tool": "create_ticket"
+          },
+          "coverage": {
+            "adapters": [
+              {
+                "complete": true,
+                "covered": [
+                  "rows of every table not excluded",
+                  "schema objects (tables, indexes, views, triggers)",
+                  "pragmas: user_version, application_id"
+                ],
+                "surface": "sqlite:tickets.db",
+                "uncovered": []
+              }
+            ],
+            "complete": true,
+            "unobserved_locations": []
+          },
+          "declared": "absent",
+          "falsifiable_value": "false",
+          "hint": "destructiveHint",
+          "issues": [
+            {
+              "detail": null,
+              "reason": "NO_DECLARATION"
+            }
+          ],
+          "observed": {
+            "affected_categories": [],
+            "behavior": "holds",
+            "call_errors": [],
+            "errored_with_side_effects": false,
+            "nondeterminism": [],
+            "property": "non_destructive",
+            "runs": [
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              },
+              {
+                "baseline": "control",
+                "changed": {
+                  "append_only": false,
+                  "business": true,
+                  "unclassified": false
+                },
+                "deltas": [
+                  {
+                    "by_category": {
+                      "append_only": [],
+                      "business": [
+                        {
+                          "added": [
+                            [
+                              [
+                                "integer",
+                                1
+                              ],
+                              [
+                                "text",
+                                "repeat-delivery"
+                              ]
+                            ]
+                          ],
+                          "category": "business",
+                          "columns_after": [
+                            "id",
+                            "title"
+                          ],
+                          "columns_before": [
+                            "id",
+                            "title"
+                          ],
+                          "region": "tickets",
+                          "removed": []
+                        }
+                      ],
+                      "unclassified": []
+                    },
+                    "surface": "sqlite:tickets.db"
+                  }
+                ],
+                "removed": {
+                  "append_only": false,
+                  "business": false,
+                  "unclassified": false
+                }
+              }
+            ]
+          },
+          "outcome": "INCONCLUSIVE",
+          "reason": "NO_DECLARATION",
+          "run_count": 3,
+          "secondary_reasons": [],
+          "test": "destructive",
+          "tool": "create_ticket"
+        }
+      ]
+    }
+  ],
+  "untested_tools": [
+    "list_tickets"
+  ]
+}

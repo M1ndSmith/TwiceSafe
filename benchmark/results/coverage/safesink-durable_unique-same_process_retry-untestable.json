@@ -1,0 +1,4 @@
+{
+  "reason": "retry and drop-result-after-response stay in one process",
+  "untestable": true
+}

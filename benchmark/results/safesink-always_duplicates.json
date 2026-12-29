@@ -1,0 +1,153 @@
+{
+  "_exit_code": 2,
+  "_stderr": "  FAIL create_ticket (create_ticket)\n    - AMBIGUOUS_RESULT_DUPLICATE_ON_RETRY: retry after an ambiguous result changed observed state a second time\n",
+  "_stdout": "{\n  \"verdict\": \"fail\",\n  \"cases\": 1,\n  \"toolCoverage\": 0.5,\n  \"certificateSha256\": \"9772eed4b452024177ae58aa3aa4219f895477d84f446718c3c5b3c31d680bdc\",\n  \"report\": \"/tmp/bench-safesink-always_duplicates-guc_0gm9/safesink-report.json\"\n}\n",
+  "cases": [
+    {
+      "ambiguousResult": {
+        "classifications": {
+          "duplicate-on-retry": 1
+        },
+        "completedTrials": 1,
+        "configuredTrials": 1,
+        "interferingTrials": [],
+        "mode": "drop-result-after-response",
+        "observerControlRounds": 1,
+        "timeoutMs": 1000,
+        "trials": [
+          {
+            "calls": [
+              {
+                "contentTypes": [
+                  "text"
+                ],
+                "isError": false,
+                "number": 1,
+                "outcome": "response-discarded-at-verifier-boundary",
+                "structuredContentPresent": true
+              },
+              {
+                "contentTypes": [
+                  "text"
+                ],
+                "isError": false,
+                "number": 2,
+                "structuredContentPresent": true
+              }
+            ],
+            "classification": "duplicate-on-retry",
+            "deltas": {
+              "firstCall": [
+                {
+                  "changed": true,
+                  "counts": {
+                    "created": 0,
+                    "deleted": 0,
+                    "modified": 0
+                  },
+                  "destructive": false,
+                  "digestsRedacted": true,
+                  "kind": "sqlite-query",
+                  "observer_id": "tickets",
+                  "world": "closed"
+                }
+              ],
+              "retry": [
+                {
+                  "changed": true,
+                  "counts": {
+                    "created": 0,
+                    "deleted": 0,
+                    "modified": 0
+                  },
+                  "destructive": false,
+                  "digestsRedacted": true,
+                  "kind": "sqlite-query",
+                  "observer_id": "tickets",
+                  "world": "closed"
+                }
+              ]
+            },
+            "observerControl": {
+              "interference": false,
+              "rounds": 1,
+              "skipped": false,
+              "unstableObservers": []
+            },
+            "trial": 1
+          }
+        ]
+      },
+      "argumentKeys": [
+        "title"
+      ],
+      "argumentShapeSha256": "a387a0aa0c19a8f9d0d248f0d33747bf67a2f9fa7bb70440bc3f5b9d481120c3",
+      "calls": [],
+      "declarations": {
+        "idempotentHint": {
+          "source": "mcp-tool-annotation",
+          "value": false
+        },
+        "readOnlyHint": {
+          "source": "mcp-tool-annotation",
+          "value": false
+        }
+      },
+      "deltas": {
+        "firstCall": [],
+        "retry": []
+      },
+      "durationMs": 14,
+      "id": "create_ticket",
+      "inconclusive": [],
+      "passed": false,
+      "tool": "create_ticket",
+      "violations": [
+        {
+          "code": "AMBIGUOUS_RESULT_DUPLICATE_ON_RETRY",
+          "message": "retry after an ambiguous result changed observed state a second time"
+        }
+      ]
+    }
+  ],
+  "certificateSha256": "9772eed4b452024177ae58aa3aa4219f895477d84f446718c3c5b3c31d680bdc",
+  "coverage": {
+    "listedTools": 2,
+    "ratio": 0.5,
+    "tested": [
+      "create_ticket"
+    ],
+    "testedTools": 1,
+    "unknown": [],
+    "untested": [
+      "list_tickets"
+    ]
+  },
+  "durationMs": 957,
+  "fatalError": null,
+  "generatedAt": "2026-12-29T11:31:00.688335Z",
+  "limitations": [
+    "Only configured observers define the observable side-effect boundary.",
+    "External reads cannot be inferred from state snapshots.",
+    "HTTP JSON observers detect state change but cannot classify deletion."
+  ],
+  "manifest": {
+    "path": "safesink.json",
+    "sha256": "3730e00edef46511989ae0d94bea1fb5be3d2e887fb99e7c6f034222046d3b78"
+  },
+  "policyViolations": [],
+  "runtime": {
+    "platform": "Linux",
+    "pythonVersion": "3.12.3",
+    "version": "0.4.3"
+  },
+  "schemaVersion": "effectfence.mcp.report.v1",
+  "server": {
+    "name": "always_duplicates",
+    "negotiated_protocol_version": "2025-11-25",
+    "requested_protocol_version": "2025-11-25",
+    "stderr_present": false,
+    "version": ""
+  },
+  "verdict": "fail"
+}

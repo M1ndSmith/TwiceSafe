@@ -1,0 +1,149 @@
+{
+  "_exit_code": 0,
+  "_stderr": "  PASS create_ticket (create_ticket)\n",
+  "_stdout": "{\n  \"verdict\": \"pass\",\n  \"cases\": 1,\n  \"toolCoverage\": 0.5,\n  \"certificateSha256\": \"895d877d3d51dcd57df7f405c67048e6d50124577c6dc614cb1f7ad012eaed48\",\n  \"report\": \"/tmp/bench-safesink-keyed_idempotent_same_key-b9sxq2ba/safesink-report.json\"\n}\n",
+  "cases": [
+    {
+      "ambiguousResult": {
+        "classifications": {
+          "committed-result-lost": 1
+        },
+        "completedTrials": 1,
+        "configuredTrials": 1,
+        "interferingTrials": [],
+        "mode": "drop-result-after-response",
+        "observerControlRounds": 1,
+        "timeoutMs": 1000,
+        "trials": [
+          {
+            "calls": [
+              {
+                "contentTypes": [
+                  "text"
+                ],
+                "isError": false,
+                "number": 1,
+                "outcome": "response-discarded-at-verifier-boundary",
+                "structuredContentPresent": true
+              },
+              {
+                "contentTypes": [
+                  "text"
+                ],
+                "isError": false,
+                "number": 2,
+                "structuredContentPresent": true
+              }
+            ],
+            "classification": "committed-result-lost",
+            "deltas": {
+              "firstCall": [
+                {
+                  "changed": true,
+                  "counts": {
+                    "created": 0,
+                    "deleted": 0,
+                    "modified": 0
+                  },
+                  "destructive": false,
+                  "digestsRedacted": true,
+                  "kind": "sqlite-query",
+                  "observer_id": "tickets",
+                  "world": "closed"
+                }
+              ],
+              "retry": [
+                {
+                  "changed": false,
+                  "counts": {
+                    "created": 0,
+                    "deleted": 0,
+                    "modified": 0
+                  },
+                  "destructive": false,
+                  "digestsRedacted": true,
+                  "kind": "sqlite-query",
+                  "observer_id": "tickets",
+                  "world": "closed"
+                }
+              ]
+            },
+            "observerControl": {
+              "interference": false,
+              "rounds": 1,
+              "skipped": false,
+              "unstableObservers": []
+            },
+            "trial": 1
+          }
+        ]
+      },
+      "argumentKeys": [
+        "idempotency_key",
+        "title"
+      ],
+      "argumentShapeSha256": "3fd960c9e1a7fb2bdb69299eccc9243dba75ca4d1fb6fda11c834b5f3be00669",
+      "calls": [],
+      "declarations": {
+        "idempotentHint": {
+          "source": "mcp-tool-annotation",
+          "value": false
+        },
+        "readOnlyHint": {
+          "source": "mcp-tool-annotation",
+          "value": false
+        }
+      },
+      "deltas": {
+        "firstCall": [],
+        "retry": []
+      },
+      "durationMs": 20,
+      "id": "create_ticket",
+      "inconclusive": [],
+      "passed": true,
+      "tool": "create_ticket",
+      "violations": []
+    }
+  ],
+  "certificateSha256": "895d877d3d51dcd57df7f405c67048e6d50124577c6dc614cb1f7ad012eaed48",
+  "coverage": {
+    "listedTools": 2,
+    "ratio": 0.5,
+    "tested": [
+      "create_ticket"
+    ],
+    "testedTools": 1,
+    "unknown": [],
+    "untested": [
+      "list_tickets"
+    ]
+  },
+  "durationMs": 943,
+  "fatalError": null,
+  "generatedAt": "2026-12-29T11:31:06.861151Z",
+  "limitations": [
+    "Only configured observers define the observable side-effect boundary.",
+    "External reads cannot be inferred from state snapshots.",
+    "HTTP JSON observers detect state change but cannot classify deletion."
+  ],
+  "manifest": {
+    "path": "safesink.json",
+    "sha256": "30717658a16fa78d896c925ab0ffca78ef59ed7f4fe1a4f5177da86200b55ba8"
+  },
+  "policyViolations": [],
+  "runtime": {
+    "platform": "Linux",
+    "pythonVersion": "3.12.3",
+    "version": "0.4.3"
+  },
+  "schemaVersion": "effectfence.mcp.report.v1",
+  "server": {
+    "name": "keyed_idempotent",
+    "negotiated_protocol_version": "2025-11-25",
+    "requested_protocol_version": "2025-11-25",
+    "stderr_present": false,
+    "version": ""
+  },
+  "verdict": "pass"
+}

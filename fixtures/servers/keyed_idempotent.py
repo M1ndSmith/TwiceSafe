@@ -9,6 +9,7 @@ from pathlib import Path
 
 from mcp.server import MCPServer
 from mcp.types import ToolAnnotations
+from ticket_list import ticket_listing
 
 from twicesafe.idempotent import SqliteIdempotencyStore, idempotent
 
@@ -64,6 +65,13 @@ def create_ticket(title: str, idempotency_key: str | None = None) -> dict[str, s
     if idempotency_key is None:
         return _insert(title)
     return _keyed()(title, key=idempotency_key)
+
+
+@mcp.tool(
+    annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
+)
+def list_tickets() -> dict[str, object]:
+    return ticket_listing(_connect)
 
 
 if __name__ == "__main__":

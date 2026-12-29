@@ -1,0 +1,25 @@
+{
+  "adapter": "/home/m1ndsmith/Desktop/twicesafe/adapters/memory_dedup.py",
+  "db_path": "/tmp/cov-overlap-twicesafe-memory_dedup-impatient_retry-ltghr5bb/tickets.db",
+  "scenarios": {
+    "impatient_retry": {
+      "trials": [
+        {
+          "claim_violation": false,
+          "effects": [
+            {
+              "data": {
+                "id": 1,
+                "title": "repeat-delivery"
+              },
+              "key": "1:repeat-delivery"
+            }
+          ],
+          "overlap_achieved": true,
+          "verdict": "SINGLE"
+        }
+      ]
+    }
+  },
+  "schema_version": 1
+}

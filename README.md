@@ -84,3 +84,5 @@ Zero duplicates in N trials is an upper bound from the Wilson interval. It is no
 `mcp-fault` is a stdio JSON-RPC proxy. It records a trace and infers a duplicate side effect when the same tool and argument hash ran upstream again after a lost or failed reply. It does not open a database or otherwise inspect server state.
 
 twicesafe is the client. It delivers the repeat itself and judges the result from oracle snapshots of real state. A second identical call is an observation. Whether that observation contradicts a server claim is a separate statement.
+
+A detection-accuracy comparison against oncecall, mcp-rig, SafeSink, and mcp-groundtruth is in [`docs/benchmark.md`](docs/benchmark.md). Restart and overlap coverage is in [`docs/benchmark-coverage.md`](docs/benchmark-coverage.md). Those runs are not part of CI.

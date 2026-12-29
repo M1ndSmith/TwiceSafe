@@ -1,0 +1,4 @@
+oncecall-mcp==0.1.0
+mcp-rig==0.4.1
+safesink==0.4.3
+mcp-groundtruth==0.7.0

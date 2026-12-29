@@ -1,0 +1,25 @@
+{
+  "adapter": "/home/m1ndsmith/Desktop/twicesafe/adapters/durable_unique.py",
+  "db_path": "/tmp/bench-twicesafe-durable_unique-voww27sx/tickets.db",
+  "scenarios": {
+    "lost_reply": {
+      "trials": [
+        {
+          "claim_violation": false,
+          "effects": [
+            {
+              "data": {
+                "id": 1,
+                "title": "repeat-delivery"
+              },
+              "key": "1:repeat-delivery"
+            }
+          ],
+          "overlap_achieved": null,
+          "verdict": "SINGLE"
+        }
+      ]
+    }
+  },
+  "schema_version": 1
+}

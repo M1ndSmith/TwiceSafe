@@ -1,0 +1,25 @@
+{
+  "adapter": "/home/m1ndsmith/Desktop/twicesafe/adapters/keyed_idempotent.py",
+  "db_path": "/tmp/bench-twicesafe-keyed_idempotent_same_key-nstfw00k/tickets.db",
+  "scenarios": {
+    "lost_reply+key": {
+      "trials": [
+        {
+          "claim_violation": false,
+          "effects": [
+            {
+              "data": {
+                "id": 1,
+                "title": "repeat-delivery"
+              },
+              "key": "1:repeat-delivery"
+            }
+          ],
+          "overlap_achieved": null,
+          "verdict": "SINGLE"
+        }
+      ]
+    }
+  },
+  "schema_version": 1
+}
