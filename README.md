@@ -2,6 +2,10 @@
 
 twicesafe checks whether an MCP server repeats a side effect when the same tool call is delivered more than once. It starts the server, sends one tool call under a scripted repeat pattern, and judges the outcome from oracle snapshots of real state.
 
+![twicesafe checking memory_dedup](docs/demo.gif)
+
+This GIF is a one-trial run of `memory_dedup`. Default `--trials` is 20.
+
 ## Run the CLI
 
 Install the project, then run an adapter from a filesystem path:
