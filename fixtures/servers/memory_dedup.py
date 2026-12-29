@@ -51,4 +51,6 @@ def create_ticket(title: str) -> dict[str, str | int | bool]:
 
 
 if __name__ == "__main__":
-    mcp.run()
+    from run_mcp import run_fixture
+
+    run_fixture(mcp)

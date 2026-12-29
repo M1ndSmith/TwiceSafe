@@ -47,7 +47,8 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--allow-side-effects", action="store_true")
     run.add_argument("--strict", action="store_true")
 
-    listed = sub.add_parser("list-tools", help="list tools from a stdio MCP server")
+    listed = sub.add_parser("list-tools", help="list tools from a stdio or local HTTP MCP server")
+    listed.add_argument("--url", dest="url", default=None, help="local Streamable HTTP endpoint")
     listed.add_argument("server_command", nargs=argparse.REMAINDER)
 
     init = sub.add_parser("init", help="write an adapter template")
@@ -131,11 +132,12 @@ def _list_tools(args: argparse.Namespace) -> int:
     command = [str(part) for part in args.server_command]
     if command and command[0] == "--":
         command = command[1:]
-    if not command:
+    url = None if args.url is None else str(args.url)
+    if url is None and not command:
         print("list-tools requires a server command after --", file=sys.stderr)
         return 2
     try:
-        tools = asyncio.run(_list_tools_async(command))
+        tools = asyncio.run(_list_tools_async(command, url=url))
     except Exception as exc:
         print(f"list-tools failed: {exc}", file=sys.stderr)
         return 2
@@ -144,8 +146,8 @@ def _list_tools(args: argparse.Namespace) -> int:
     return 0
 
 
-async def _list_tools_async(command: list[str]) -> list[str]:
-    async with Driver(command, {}) as driver:
+async def _list_tools_async(command: list[str], *, url: str | None = None) -> list[str]:
+    async with Driver(command, {}, url=url) as driver:
         tools = await driver.list_tools()
     return [tool.name for tool in tools]
 

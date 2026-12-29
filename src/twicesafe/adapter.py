@@ -94,6 +94,8 @@ def _adapter_from_mapping(path: Path, raw: Mapping[str, object]) -> Adapter:
         idempotency_key_arg=None if key_arg is None else str(key_arg),
         key_honoured=bool(raw.get("key_honoured", False)),
         expected_match=expected_match,
+        transport=str(raw.get("transport", "stdio")),
+        url=None if raw.get("url") is None else str(raw.get("url")),
     )
 
 

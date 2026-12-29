@@ -1,4 +1,4 @@
-"""Dual-era stdio JSON-RPC driver with explicit request ids and process control."""
+"""Dual-era JSON-RPC driver with explicit request ids and process control."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from mcp_types.version import (
     MODERN_PROTOCOL_VERSIONS,
 )
 
+from twicesafe.http_transport import HttpTransport
 from twicesafe.transport import StdioTransport
 
 DISCOVER_TIMEOUT_SECONDS = 10.0
@@ -55,8 +56,17 @@ class InFlight:
 
 
 class Driver:
-    def __init__(self, command: Sequence[str], env: Mapping[str, str]) -> None:
-        self._transport = StdioTransport(command, env)
+    def __init__(
+        self,
+        command: Sequence[str],
+        env: Mapping[str, str],
+        *,
+        url: str | None = None,
+    ) -> None:
+        if url is None:
+            self._transport: StdioTransport | HttpTransport = StdioTransport(command, env)
+        else:
+            self._transport = HttpTransport(command, env, url)
         self._next_id = 1
         self._pending: dict[int, asyncio.Future[Delivery]] = {}
         self._dispatch_task: asyncio.Task[None] | None = None
@@ -154,6 +164,19 @@ class Driver:
             "notifications/cancelled",
             {"requestId": request_id, "reason": reason},
         )
+        # 2026 Streamable HTTP has no cancel notification on the wire. The SDK
+        # aborts the in-flight POST, and that abort does not deliver a reply.
+        if self.era == "modern" and isinstance(self._transport, HttpTransport):
+            future = self._pending.pop(request_id, None)
+            if future is not None and not future.done():
+                future.set_result(
+                    Delivery(
+                        request_id=request_id,
+                        result=None,
+                        error={"code": 0, "message": "cancelled"},
+                        discarded=True,
+                    )
+                )
 
     async def request(
         self,
@@ -254,6 +277,7 @@ class Driver:
                 return
             self.era = "modern"
             self.protocol_version = modern[-1]
+            self._sync_transport_version()
             return
         raise RuntimeError("era negotiation failed")
 
@@ -275,6 +299,7 @@ class Driver:
         await self.notify("notifications/initialized")
         self.era = "handshake"
         self.protocol_version = version
+        self._sync_transport_version()
 
     def _discover_params(self, version: str) -> dict[str, Any]:
         return {
@@ -294,6 +319,10 @@ class Driver:
         meta[CLIENT_CAPABILITIES_META_KEY] = {}
         params["_meta"] = meta
         return params
+
+    def _sync_transport_version(self) -> None:
+        if isinstance(self._transport, HttpTransport):
+            self._transport.protocol_version = self.protocol_version
 
     def _allocate_id(self) -> int:
         request_id = self._next_id

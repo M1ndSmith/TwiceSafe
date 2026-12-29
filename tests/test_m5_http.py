@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.helpers import ROOT, make_adapter
+from tests.helpers import make_adapter
 from tests.test_scenarios import CLAIM_ON_DUPLICATE, EXPECTED, SCENARIOS
 from twicesafe.cli import main
 from twicesafe.driver import Driver

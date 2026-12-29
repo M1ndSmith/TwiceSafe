@@ -38,6 +38,8 @@ class Adapter:
     idempotency_key_arg: str | None = None
     key_honoured: bool = False
     expected_match: Mapping[str, object] | None = None
+    transport: str = "stdio"
+    url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -59,6 +61,10 @@ def effect_delta(before: Sequence[Effect], after: Sequence[Effect]) -> list[Effe
             continue
         delta.append(effect)
     return delta
+
+
+def _driver(adapter: Adapter) -> Driver:
+    return Driver(adapter.command, adapter.env, url=adapter.url)
 
 
 def adapter_match(adapter: Adapter) -> Mapping[str, object]:
@@ -138,7 +144,7 @@ async def run_trial(adapter: Adapter, scenario: str) -> TrialResult:
 
 async def _run_baseline(adapter: Adapter) -> TrialResult:
     await adapter.oracle.reset()
-    async with Driver(adapter.command, adapter.env) as driver:
+    async with _driver(adapter) as driver:
         hint = await _tool_hint(driver, adapter)
         before = await adapter.oracle.effects()
         delivery = await driver.call_tool(adapter.tool, _arguments(adapter))
@@ -158,7 +164,7 @@ async def _run_baseline(adapter: Adapter) -> TrialResult:
 
 async def _run_lost_reply(adapter: Adapter) -> TrialResult:
     await adapter.oracle.reset()
-    async with Driver(adapter.command, adapter.env) as driver:
+    async with _driver(adapter) as driver:
         hint = await _tool_hint(driver, adapter)
         before = await adapter.oracle.effects()
         first = await driver.start_call(adapter.tool, _arguments(adapter))
@@ -178,7 +184,7 @@ async def _run_lost_reply(adapter: Adapter) -> TrialResult:
 
 async def _run_impatient_retry(adapter: Adapter) -> TrialResult:
     await adapter.oracle.reset()
-    async with Driver(adapter.command, adapter.env) as driver:
+    async with _driver(adapter) as driver:
         hint = await _tool_hint(driver, adapter)
         before = await adapter.oracle.effects()
         first = await driver.start_call(adapter.tool, _arguments(adapter))
@@ -205,7 +211,7 @@ async def _run_impatient_retry(adapter: Adapter) -> TrialResult:
 
 async def _run_cancel_then_retry(adapter: Adapter) -> TrialResult:
     await adapter.oracle.reset()
-    async with Driver(adapter.command, adapter.env) as driver:
+    async with _driver(adapter) as driver:
         hint = await _tool_hint(driver, adapter)
         before = await adapter.oracle.effects()
         first = await driver.start_call(adapter.tool, _arguments(adapter))
@@ -234,7 +240,7 @@ async def _run_cancel_then_retry(adapter: Adapter) -> TrialResult:
 
 async def _run_concurrent(adapter: Adapter) -> TrialResult:
     await adapter.oracle.reset()
-    async with Driver(adapter.command, adapter.env) as driver:
+    async with _driver(adapter) as driver:
         hint = await _tool_hint(driver, adapter)
         before = await adapter.oracle.effects()
         first = await driver.start_call(adapter.tool, _arguments(adapter))
@@ -261,16 +267,21 @@ async def _run_concurrent(adapter: Adapter) -> TrialResult:
 
 async def _run_restart_retry(adapter: Adapter) -> TrialResult:
     await adapter.oracle.reset()
-    driver = Driver(adapter.command, adapter.env)
+    driver = _driver(adapter)
     await driver.connect()
     try:
         hint = await _tool_hint(driver, adapter)
         before = await adapter.oracle.effects()
-        await driver.start_call(adapter.tool, _arguments(adapter))
+        first = await driver.start_call(adapter.tool, _arguments(adapter))
         seen = await wait_for_effects(adapter, before)
         if len(seen) < adapter.expected_count:
             raise RuntimeError("restart_retry never observed the first effect")
         await driver.restart()
+        if first.future.done():
+            try:
+                first.future.result()
+            except Exception:
+                pass
         second = await driver.call_tool(adapter.tool, _arguments(adapter))
         after = await adapter.oracle.effects()
         events = list(driver.events)
