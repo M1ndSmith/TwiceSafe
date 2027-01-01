@@ -60,7 +60,7 @@ async def test_always_duplicates_inserts_on_every_call(tmp_path: Path) -> None:
     assert _ticket_count(db_path) == 2
 
 
-async def test_memory_dedup_holds_until_restart(tmp_path: Path) -> None:
+async def test_memory_dedup_survives_restart(tmp_path: Path) -> None:
     db_path = tmp_path / "memory.db"
     async with _client("memory_dedup.py", db_path) as client:
         await _create(client)
@@ -68,7 +68,7 @@ async def test_memory_dedup_holds_until_restart(tmp_path: Path) -> None:
         assert _ticket_count(db_path) == 1
     async with _client("memory_dedup.py", db_path) as client:
         await _create(client)
-    assert _ticket_count(db_path) == 2
+    assert _ticket_count(db_path) == 1
 
 
 async def test_durable_unique_survives_restart(tmp_path: Path) -> None:

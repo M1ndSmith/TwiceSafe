@@ -14,7 +14,7 @@ Local SQLite fixtures. No API keys. Each trial writes into a fresh temporary dir
 
 - `always_duplicates`: every `create_ticket` inserts a row. `idempotentHint: false`. A retry should leave 2 matching rows.
 - `durable_unique`: unique title. `idempotentHint: true`. A retry should leave 1 row.
-- `memory_dedup`: in-process dedup. `idempotentHint: true`. A same-process retry should leave 1 row.
+- `memory_dedup`: SQLite-backed title memory. `idempotentHint: true`. A same-process retry and a restart retry should leave 1 row.
 - `race_check_insert`: check-then-insert. `idempotentHint: true`. A sequential retry should usually leave 1 row.
 - `keyed_idempotent`: no key may duplicate; the same key should stay at 1 row.
 

@@ -21,7 +21,7 @@ Local SQLite fixtures. Title `repeat-delivery`. Fresh temporary directory per tr
 
 Restart cases, one trial each, deterministic:
 
-- `memory_dedup`: same-process retry stays at 1 row. After a process restart, the retry writes a second row. `idempotentHint: true`, so a found duplicate is also a claim contradiction.
+- `memory_dedup`: same-process retry stays at 1 row. After a process restart, the retry still stays at 1 row because the title is already in SQLite. `idempotentHint: true`.
 - `durable_unique`: restart retry should stay at 1 row. Control against false duplicate reports.
 - `always_duplicates`: restart retry should leave 2 rows.
 

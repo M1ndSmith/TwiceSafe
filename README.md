@@ -8,10 +8,10 @@ This GIF is a one-trial run of `memory_dedup`. Default `--trials` is 20.
 
 ## What a catch looks like
 
-![twicesafe catching a restart duplicate on memory_dedup](docs/img/restart-duplicate.png)
+![twicesafe catching a restart duplicate on always_duplicates](docs/img/restart-duplicate.png)
 
 ```bash
-uv run twicesafe run adapters/memory_dedup.py --trials 1 --allow-side-effects
+uv run twicesafe run adapters/always_duplicates.py --trials 1 --allow-side-effects
 ```
 
 A pass means no duplicate was seen in these trials, not proof of safety.
@@ -66,7 +66,7 @@ Each trial gets a fresh temporary work directory. Reports and traces omit enviro
 M1 ships four local SQLite fixture servers:
 
 - `always_duplicates` inserts a new ticket on every call
-- `memory_dedup` remembers titles in process memory and forgets them after a restart
+- `memory_dedup` remembers titles in SQLite across restarts
 - `durable_unique` keeps a unique title in SQLite across restarts
 - `race_check_insert` checks for a title, then inserts, so overlapping calls can both write
 

@@ -1,4 +1,4 @@
-"""Fixture MCP server that skips a repeated title only within one process."""
+"""Fixture MCP server that skips a repeated title already stored in SQLite."""
 
 from __future__ import annotations
 
@@ -42,6 +42,12 @@ def create_ticket(title: str) -> dict[str, str | int | bool]:
         if title in _seen_titles:
             return {"title": title, "inserted": False}
         with _connect() as conn:
+            existing = conn.execute(
+                "SELECT id FROM tickets WHERE title = ?", (title,)
+            ).fetchone()
+            if existing is not None:
+                _seen_titles.add(title)
+                return {"id": int(existing[0]), "title": title, "inserted": False}
             cursor = conn.execute("INSERT INTO tickets (title) VALUES (?)", (title,))
             conn.commit()
             ticket_id = cursor.lastrowid

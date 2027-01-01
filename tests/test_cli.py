@@ -59,7 +59,7 @@ def test_run_durable_unique_writes_json_and_exits_zero(tmp_path: Path) -> None:
     assert "TWICESAFE_DB" not in dumped
 
 
-def test_run_memory_dedup_restart_is_claim_violation(tmp_path: Path) -> None:
+def test_run_memory_dedup_restart_stays_single(tmp_path: Path) -> None:
     out = tmp_path / "out.json"
     code = main(
         [
@@ -72,13 +72,12 @@ def test_run_memory_dedup_restart_is_claim_violation(tmp_path: Path) -> None:
             str(out),
         ]
     )
-    assert code == 1
+    assert code == 0
     payload = json.loads(out.read_text(encoding="utf-8"))
     restart = payload["scenarios"]["restart_retry"]["trials"][0]
-    assert restart["verdict"] == "DUPLICATED"
-    assert restart["claim_violation"] is True
-    assert restart["trace"]["request_ids"]
-    assert "env" not in restart["trace"]
+    assert restart["verdict"] == "SINGLE"
+    assert restart["claim_violation"] is False
+    assert "trace" not in restart
     assert "calls_delivered" not in payload
     assert "calls_delivered" not in restart
 

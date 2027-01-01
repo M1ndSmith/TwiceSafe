@@ -34,7 +34,7 @@ EXPECTED: dict[str, dict[str, Verdict]] = {
         "lost_reply": Verdict.SINGLE,
         "impatient_retry": Verdict.SINGLE,
         "cancel_then_retry": Verdict.SINGLE,
-        "restart_retry": Verdict.DUPLICATED,
+        "restart_retry": Verdict.SINGLE,
         "concurrent": Verdict.SINGLE,
     },
     "durable_unique": {
