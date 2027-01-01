@@ -14,14 +14,18 @@ def _trial(
     *,
     claim_violation: bool = False,
     trace: dict[str, object] | None = None,
+    effects: list[Effect] | None = None,
+    calls_delivered: int = 0,
 ) -> TrialResult:
     return TrialResult(
         scenario=scenario,
         verdict=verdict,
         claim_violation=claim_violation,
-        effects=[Effect(key="1:repeat-delivery", data={"id": 1, "title": "repeat-delivery"})],
+        effects=effects
+        or [Effect(key="1:repeat-delivery", data={"id": 1, "title": "repeat-delivery"})],
         overlap_achieved=None,
         trace=trace,
+        calls_delivered=calls_delivered,
     )
 
 
@@ -53,6 +57,8 @@ def test_json_report_uses_schema_version_1() -> None:
     dumped = str(report)
     assert "TWICESAFE_DB" not in dumped
     assert "env" not in lost["trials"][0]["trace"]
+    assert "calls_delivered" not in dumped
+    assert set(report) == {"schema_version", "adapter", "scenarios"}
 
 
 def test_terminal_table_includes_wilson_and_upper_bound() -> None:
@@ -66,6 +72,46 @@ def test_terminal_table_includes_wilson_and_upper_bound() -> None:
     assert "Wilson" in text or "wilson" in text.lower()
     assert "upper bound" in text.lower()
     assert "not proof of safety" in text.lower()
+
+
+def test_terminal_restart_summary_shows_duplicate_catch() -> None:
+    trials = [
+        _trial(
+            "restart_retry",
+            Verdict.DUPLICATED,
+            claim_violation=True,
+            calls_delivered=2,
+            effects=[
+                Effect(key="1:repeat-delivery", data={"id": 1, "title": "repeat-delivery"}),
+                Effect(key="2:repeat-delivery", data={"id": 2, "title": "repeat-delivery"}),
+            ],
+        )
+    ]
+    report = build_report(adapter_path="adapters/memory_dedup.py", trials=trials)
+    text = render_terminal(report, trials=trials, tool="create_ticket")
+    assert "adapter: adapters/memory_dedup.py" in text
+    assert "tool: create_ticket" in text
+    assert "scenario: restart_retry" in text
+    assert "calls delivered: 2" in text
+    assert "effects observed: 2" in text
+    assert "verdict: DUPLICATED" in text
+    assert "claim violation: yes" in text
+    assert "calls_delivered" not in str(report)
+
+
+def test_terminal_restart_summary_shows_pass() -> None:
+    trials = [
+        _trial("restart_retry", Verdict.SINGLE, calls_delivered=2),
+    ]
+    report = build_report(adapter_path="adapters/durable_unique.py", trials=trials)
+    text = render_terminal(report, trials=trials, tool="create_ticket")
+    assert "adapter: adapters/durable_unique.py" in text
+    assert "tool: create_ticket" in text
+    assert "scenario: restart_retry" in text
+    assert "calls delivered: 2" in text
+    assert "effects observed: 1" in text
+    assert "verdict: SINGLE" in text
+    assert "claim violation: no" in text
 
 
 def test_exit_code_order() -> None:

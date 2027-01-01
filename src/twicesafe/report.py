@@ -54,12 +54,18 @@ def build_report(*, adapter_path: str, trials: Sequence[TrialResult]) -> dict[st
     }
 
 
-def render_terminal(report: dict[str, Any]) -> str:
+def render_terminal(
+    report: dict[str, Any],
+    *,
+    trials: Sequence[TrialResult] | None = None,
+    tool: str | None = None,
+) -> str:
+    lines = _catch_summary(report, trials=trials, tool=tool)
     header = (
         "scenario  trials  SINGLE  REJECTED  DUPLICATED  MISSING  "
         "UNVERIFIABLE  HARNESS_ERROR  rate  Wilson  claim"
     )
-    lines = [header]
+    lines.append(header)
     scenarios = report.get("scenarios", {})
     if not isinstance(scenarios, dict):
         raise TypeError("report scenarios must be a mapping")
@@ -90,6 +96,51 @@ def render_terminal(report: dict[str, Any]) -> str:
             )
     lines.extend(notes)
     return "\n".join(lines) + "\n"
+
+
+def _catch_summary(
+    report: dict[str, Any],
+    *,
+    trials: Sequence[TrialResult] | None,
+    tool: str | None,
+) -> list[str]:
+    if not trials:
+        return []
+    grouped: dict[str, list[TrialResult]] = defaultdict(list)
+    for trial in trials:
+        grouped[trial.scenario].append(trial)
+    selected: list[str] = []
+    for scenario, items in grouped.items():
+        duplicated = any(item.verdict is Verdict.DUPLICATED for item in items)
+        if scenario == "restart_retry" or scenario.startswith("restart_retry+") or duplicated:
+            selected.append(scenario)
+    if not selected:
+        return []
+    adapter = report.get("adapter", "")
+    lines = [f"adapter: {adapter}"]
+    if tool:
+        lines.append(f"tool: {tool}")
+    for scenario in selected:
+        items = grouped[scenario]
+        example = _example_trial(items)
+        duplicated_count = sum(1 for item in items if item.verdict is Verdict.DUPLICATED)
+        lines.append(f"scenario: {scenario}")
+        if len(items) > 1:
+            lines.append(f"duplicates: {duplicated_count} of {len(items)}")
+        lines.append(f"calls delivered: {example.calls_delivered}")
+        lines.append(f"effects observed: {len(example.effects)}")
+        lines.append(f"verdict: {example.verdict.value}")
+        claim = "yes" if example.claim_violation else "no"
+        lines.append(f"claim violation: {claim}")
+    lines.append("")
+    return lines
+
+
+def _example_trial(items: Sequence[TrialResult]) -> TrialResult:
+    for item in items:
+        if item.verdict is Verdict.DUPLICATED:
+            return item
+    return items[0]
 
 
 def exit_code(trials: Sequence[TrialResult], *, strict: bool) -> int:

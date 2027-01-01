@@ -6,6 +6,16 @@ twicesafe checks whether an MCP server repeats a side effect when the same tool 
 
 This GIF is a one-trial run of `memory_dedup`. Default `--trials` is 20.
 
+## What a catch looks like
+
+![twicesafe catching a restart duplicate on memory_dedup](docs/img/restart-duplicate.png)
+
+```bash
+uv run twicesafe run adapters/memory_dedup.py --trials 1 --allow-side-effects
+```
+
+A pass means no duplicate was seen in these trials, not proof of safety.
+
 ## Run the CLI
 
 Install the project, then run an adapter from a filesystem path:

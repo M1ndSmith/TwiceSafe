@@ -50,6 +50,7 @@ class TrialResult:
     effects: list[Effect]
     overlap_achieved: bool | None
     trace: dict[str, object] | None = None
+    calls_delivered: int = 0
 
 
 def effect_delta(before: Sequence[Effect], after: Sequence[Effect]) -> list[Effect]:
@@ -357,6 +358,9 @@ def _result(
     events: list[dict[str, object]] | None = None,
 ) -> TrialResult:
     trace: dict[str, object] | None = None
+    calls_delivered = sum(
+        1 for event in events or [] if event.get("event") == "tools/call"
+    )
     if verdict is Verdict.DUPLICATED:
         request_ids = [
             event["request_id"]
@@ -383,6 +387,7 @@ def _result(
         effects=effects,
         overlap_achieved=overlap,
         trace=trace,
+        calls_delivered=calls_delivered,
     )
 
 

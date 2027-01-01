@@ -80,7 +80,9 @@ def _run(args: argparse.Namespace) -> int:
         print(f"harness error: {exc}", file=sys.stderr)
         return 2
     report = build_report(adapter_path=str(adapter_path), trials=trials)
-    sys.stdout.write(render_terminal(report))
+    with tempfile.TemporaryDirectory(prefix="twicesafe-") as tmp:
+        tool = load_adapter(adapter_path, Path(tmp)).tool
+    sys.stdout.write(render_terminal(report, trials=trials, tool=tool))
     if args.json_path is not None:
         Path(args.json_path).write_text(
             json.dumps(report, indent=2, sort_keys=True) + "\n",

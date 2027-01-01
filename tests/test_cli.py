@@ -79,6 +79,8 @@ def test_run_memory_dedup_restart_is_claim_violation(tmp_path: Path) -> None:
     assert restart["claim_violation"] is True
     assert restart["trace"]["request_ids"]
     assert "env" not in restart["trace"]
+    assert "calls_delivered" not in payload
+    assert "calls_delivered" not in restart
 
 
 def test_run_strict_fails_on_any_duplicate(tmp_path: Path) -> None:
