@@ -68,7 +68,7 @@ M4 judges real local MCP servers from oracle snapshots. A filesystem oracle coun
 
 M5 adds Streamable HTTP, a GitHub Action, and an `@idempotent` decorator. HTTP fixtures reuse the four SQLite servers. `lost_reply` still discards the reply and resends with a new id. `restart_retry` still kills the server process, restarts it, and resends. `impatient_retry` still leaves the first call running. Cancel depends on era: handshake HTTP posts `notifications/cancelled`; modern HTTP aborts the in-flight POST. HTTP tests expect the same verdicts as the stdio table. Overlap that cannot be achieved stays `UNVERIFIABLE`.
 
-`.github/workflows/ci.yml` runs `uv sync`, `ruff check`, `mypy --strict`, and `pytest`. CI does not run the M4 public-server survey.
+`.github/workflows/ci.yml` runs `uv sync --extra dev`, `ruff check`, `mypy --strict`, and `pytest`. CI does not run the M4 public-server survey.
 
 `@idempotent` stores results in SQLite under an atomic unique key. The same key and the same arguments replay the stored result. The same key and different arguments raise `IdempotencyConflict` and do not run the new arguments. After the TTL, the key is treated as new. A crash after the effect and before the record is committed can run the effect again on retry. That is at-least-once execution. The decorator does not provide exactly-once execution. `fixtures/servers/keyed_idempotent.py` uses the decorator. Without a key, repeats may duplicate. With the same key, repeats stay `SINGLE` unless that crash window produces a documented duplicate.
 

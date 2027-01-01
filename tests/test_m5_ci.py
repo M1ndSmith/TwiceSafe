@@ -10,7 +10,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
 
 def test_ci_workflow_runs_ruff_mypy_and_pytest() -> None:
     text = WORKFLOW.read_text(encoding="utf-8")
-    assert "uv sync" in text
+    assert "uv sync --extra dev" in text
     assert "ruff check" in text
     assert "mypy --strict" in text
     assert "pytest" in text
